@@ -14,6 +14,12 @@ A teaching website where Oscar, the LivingBots clairvoyant, gives you a tarot re
 - `data/major-arcana-casting.csv`: Tim's original casting sheet (source of truth for scenes, symbol swaps, Reverse Bot lines). Note the fixes below.
 - `reference/rws-major-arcana-inspo.jpg`: the Rider-Waite-Smith Major Arcana grid Tim started from.
 - `tests/smoke.py`: Playwright smoke test (runs a full reading, checks for JS errors and horizontal overflow).
+- `tests/shuffle_match.py`: runs 7 real readings in the browser and checks `mission/solution.py` draws the same seed and cards.
+- `mission/`: the Python shuffle mission for class. `starter.py` (student TODOs), `check.py` (step-by-step grader with stored answers, no key needed), `oscar_deck.py` (deck data copied from index.html), `oscar_random.py` (cyrb53, mulberry32, per-card reversal roll, ported to 32-bit Python math), `solution.py` (answer key), `README.md` (student handout plus teacher notes).
+- `.github/workflows/pages.yml`: deploys to GitHub Pages on push to `main`. Publishes `index.html` and the mission files, but not `solution.py`.
+
+## Keep Python and the site in sync
+If you change `C` order, `TOPICS`, `FEELS`, `SPREADS`, `WORDS`, the weight bonuses, the fan size, the seed text or the hash/PRNG in index.html, update `mission/oscar_deck.py` / `oscar_random.py` / `solution.py` to match, regenerate the `EXPECTED` block in `mission/check.py` from `solution.py`, and run `python tests/shuffle_match.py`.
 
 ## How index.html is organized
 Sections: `#read` (Oscar + form + fan + spread + reading log), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
@@ -47,8 +53,8 @@ Bots live on Planet Vector and are named down the NATO alphabet (Beta replaces B
 1. Real art: replace the `GL` placeholder glyphs with Tim's bot illustrations (e.g. `art/00.png` to `art/21.png`), keeping the SVG frame, numeral and name box. Reverse Bot versions could be separate art or the filter.
 2. Split into `index.html`, `styles.css`, `cards.js` (data), `engine.js` once it grows.
 3. Minor Arcana: 56 cards, four suits (Wands, Cups, Swords, Pentacles), court cards cast with the unplaced bots.
-4. Classroom tie-in: a Python version of the seeded shuffle (hash, PRNG, weighted pick) as a mission, building on the Oscar magic 8-ball wild card from Mission 6.
-5. Deploy under livingbots.io.
+4. (Built: see `mission/`.) Classroom tie-in: a Python version of the seeded shuffle (hash, PRNG, weighted pick) as a mission, building on the Oscar magic 8-ball wild card from Mission 6.
+5. Deploy under livingbots.io. (GitHub Pages workflow is in place as the first step.)
 
 ## Testing
-`pip install playwright && python -m playwright install chromium`, then `python tests/smoke.py`. It must print no page errors and a scrollWidth equal to the viewport at 390px.
+`pip install playwright && python -m playwright install chromium`, then `python tests/smoke.py` and `python tests/shuffle_match.py`. The smoke test must print no page errors and a scrollWidth equal to the viewport at 390px.
