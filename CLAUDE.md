@@ -1,0 +1,54 @@
+# LivingBots Tarot: Oscar's Reading Room
+
+A teaching website where Oscar, the LivingBots clairvoyant, gives you a tarot reading and teaches each card as it comes up. Built by Tim Livingston, a middle school CS teacher in Florida, as part of the LivingBots curriculum (livingbots.io). The audience is students in grades 6 to 9 and the teachers who use LivingBots.
+
+## Voice and content rules
+- No em dashes anywhere, in copy or comments. Use periods.
+- Short, punchy sentences. Warm and direct, like a teacher talking, not a brand.
+- Honest framing. Tarot is a reflection and storytelling tool, not fortune-telling that works. The page says so plainly ("Can the cards really see the future? No."). Keep that.
+- Kid-safe. Death is "change, not dying." The Devil is about habits and loose chains, never alcohol (Whiskey's name is a Celtic nod; keep focus on her garden, black metal and resilience).
+- Oscar's catchphrase: "The ball shows the past. The future is yours to build." His crystal ball sees the past, not the future.
+
+## Files
+- `index.html`: the whole site. One self-contained file (HTML, CSS, JS, inline SVG). No build step. Open it in a browser.
+- `data/major-arcana-casting.csv`: Tim's original casting sheet (source of truth for scenes, symbol swaps, Reverse Bot lines). Note the fixes below.
+- `reference/rws-major-arcana-inspo.jpg`: the Rider-Waite-Smith Major Arcana grid Tim started from.
+- `tests/smoke.py`: Playwright smoke test (runs a full reading, checks for JS errors and horizontal overflow).
+
+## How index.html is organized
+Sections: `#read` (Oscar + form + fan + spread + reading log), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
+
+Script landmarks (all inside one `{ }` block at the end of body):
+- `GL` array: one SVG glyph string per card (0 to 21), drawn in a 100x132 box. Placeholder symbol art.
+- `BGS`: picture background color per card.
+- `SHEET`: `scene`, `swaps`, `rbot` arrays copied from the casting CSV.
+- `C`: the 22 cards. Each row is `[name, bot, keywords, upright, reversed, classic RWS picture, do tip, watch tip, reflection question, cast(1)/suggested(0)]`, then merged with SHEET.
+- `face(c, rev)`: renders a card as SVG. `rev=true` rotates 180 and applies the `#revf` SVG filter (black with white lines = Reverse Bot look). Do not switch this back to a CSS filter: CSS filters on nested SVG blank out inside the 3D flip in Chrome.
+- `TOPICS`, `FEELS`, `SPREADS`, `WORDS`: the "random but calculated" knobs.
+- `shuffle()`: builds the seed text `name|question|topic|feel|spread|YYYY-MM-DD`, hashes with `cyrb53`, seeds `mulberry32`, weights cards (base 1, topic +1.6, feeling +1.0, keyword +1.3 each), draws 9 with weighted sampling (key = u^(1/w)), then shuffles their order for the fan.
+- `deal()`: the user's picks map to positions. Each pick gets a seeded reversal roll against `revP` (from FEELS, or 0 if reversals are off).
+- `reading(d)`: Oscar's line for a card in a position plus a topic tip.
+- `summary()`: closing reading based on which journey row dominates, reversal count, and special combos (Fool, Fool + World, Death or Tower).
+- `renderHow()`, `renderCx()`, `detail()`: the explainer and codex.
+- Inputs remembered in localStorage key `oscar-tarot` (wrapped in try/catch).
+
+## Casting (as built)
+0 Fool Zero, I Magician Beta*, II High Priestess Echo*, III Empress India, IV Emperor Alpha, V Hierophant Papa, VI Lovers Romeo & Juliet, VII Chariot Foxtrot, VIII Strength November, IX Hermit Oscar, X Wheel Lima*, XI Justice Zulu*, XII Hanged Man Sierra*, XIII Death Kilo, XIV Temperance X-ray, XV Devil Whiskey, XVI Tower Hotel, XVII Star Quebec*, XVIII Moon Oscar, XIX Sun Victor (Delta rides on his back), XX Judgement Yankee, XXI World Golf. (* = suggested, not locked.)
+
+Fixes vs. the CSV, confirmed with Tim:
+- The CSV's Bot column had Justice = Kilo and Death = Zulu, but the descriptions were the reverse. Built as Justice = Zulu (from Planet XYZ, signs with glowing orb hands) and Death = Kilo (Key and Low, squares side and circles side).
+- CSV says Hermit = Charlie, but the scene and notes say Oscar. Built as Oscar. Oscar holds two cards (Hermit and Moon) and says "Ha. That's me." when either is drawn.
+- Unplaced bots: Charlie, Mike, Tango, Uniform, Delta. Planned for Minor Arcana court cards (Page, Knight, Queen, King).
+
+## Bot quick reference (for writing copy)
+Bots live on Planet Vector and are named down the NATO alphabet (Beta replaces Bravo). Reverse Bots are dark mirror versions from another dimension that voice each bot's doubts and fears; they look black with white accents. Zero is a new bot from Planet Binary (zero means "off" there, "first" on Vector). Oscar: gold-and-silver knight, egg-shaped head, one eye, layered skirt plates, pearlescent crystal ball set in his chest that he pulls out (empty chest socket shows). Zen, calm, clairvoyant about the past; he rescued X-ray, Yankee and Zulu before Planet XYZ fell. Alpha is Tim's alter ego (leader, says yes to everything, overloads). Yankee represents Tim's late father; treat with care.
+
+## Roadmap ideas (ask Tim before starting any)
+1. Real art: replace the `GL` placeholder glyphs with Tim's bot illustrations (e.g. `art/00.png` to `art/21.png`), keeping the SVG frame, numeral and name box. Reverse Bot versions could be separate art or the filter.
+2. Split into `index.html`, `styles.css`, `cards.js` (data), `engine.js` once it grows.
+3. Minor Arcana: 56 cards, four suits (Wands, Cups, Swords, Pentacles), court cards cast with the unplaced bots.
+4. Classroom tie-in: a Python version of the seeded shuffle (hash, PRNG, weighted pick) as a mission, building on the Oscar magic 8-ball wild card from Mission 6.
+5. Deploy under livingbots.io.
+
+## Testing
+`pip install playwright && python -m playwright install chromium`, then `python tests/smoke.py`. It must print no page errors and a scrollWidth equal to the viewport at 390px.

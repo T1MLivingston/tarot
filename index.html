@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscar's Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a wise, warm Zen knight teaching a kid to read cards. Honest, never spooky.
+   IDEA: a velvet reading table where a hand-printed deck is laid out, card by card.
+   PICTURE: Oscar holding his crystal ball over the spread; the cards themselves.
+   COLOUR and TYPE: wine velvet, gold leaf, RWS print colours (yellow, sky, red, black ink); IM Fell for printed lettering, Alegreya Sans to read.
+   LAYOUT: table first (Oscar + question + fan + spread), then the lesson, the 22-card codex, and how the shuffle works. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f1e1,#160a0f);--ink:light-dark(#231a1c,#f2e8d6);--soft:light-dark(#5d4c4f,#c9b9a6);
+--card:light-dark(#fffaf0,#24131a);--line:light-dark(#d9c9a8,#4a2a36);
+--wine:#4a1426;--wine2:#2e0b17;--gold:#e0b04a;--gold2:#f3d27e;--sky:#8fc9d8;--red:#c8372d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'IM Fell English',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:20;background:var(--wine2);color:#f6e7c8;border-bottom:1px solid #6b2a3e}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav.top b{font:20px 'IM Fell English SC',serif;color:var(--gold2);margin-right:auto}
+nav.top a{text-decoration:none;font-size:15px;padding:8px 2px;opacity:.9}
+nav.top a:hover,nav.top a:focus-visible{opacity:1;color:var(--gold2)}
+/* table */
+.table{background:radial-gradient(ellipse at 30% 20%,#6a1d36 0,var(--wine) 45%,var(--wine2) 100%);color:#f6ead2}
+.table .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.oscar{position:sticky;top:76px;text-align:center}
+.oscar svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.bubble{position:relative;background:#fbf4e2;color:#231a1c;border-radius:14px;padding:14px 16px;font-size:16px;text-align:left;box-shadow:0 6px 0 #00000030;margin-bottom:14px}
+.bubble:after{content:"";position:absolute;bottom:-10px;left:50%;border:10px solid transparent;border-top-color:#fbf4e2;border-bottom:0;transform:translateX(-50%)}
+.bubble b{font:15px 'IM Fell English SC',serif;color:#7a1f37;display:block}
+.glow{animation:pulse 3.2s ease-in-out infinite;transform-origin:120px 212px}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.08)}}
+form.ask{display:grid;gap:16px}
+.ask label.t,.ask legend{font:17px 'IM Fell English SC',serif;color:var(--gold2);display:block;margin-bottom:6px;padding:0}
+.ask fieldset{border:0;margin:0;padding:0}
+.ask input[type=text],.ask textarea{width:100%;font:16px 'Alegreya Sans',sans-serif;background:#fbf4e2;color:#231a1c;border:2px solid #c99a3a;border-radius:10px;padding:11px 13px}
+.ask textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #c99a3a;cursor:pointer;font-size:15px;background:#ffffff0d}
+.chips input:checked+label{background:var(--gold);color:#2e0b17;border-color:var(--gold);font-weight:700}
+.chips input:focus-visible+label,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.chips label small{opacity:.75;margin-left:6px;font-size:13px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.btn{font:18px 'IM Fell English SC',serif;min-height:48px;padding:10px 24px;border-radius:10px;border:0;background:var(--gold);color:#2e0b17;cursor:pointer;box-shadow:0 4px 0 #8a6420}
+.btn:hover{background:var(--gold2)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6420}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--gold)}
+/* fan + spread */
+#stage{margin-top:26px}
+.fan{display:flex;justify-content:center;padding:26px 0 10px}
+.fan button{flex:0 0 auto;width:min(92px,15vw);aspect-ratio:3/5;margin-inline:min(-6px,-1vw);border:0;padding:0;background:none;cursor:pointer;transition:transform .25s;position:relative}
+.fan button svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px #0006)}
+.fan button:hover{z-index:2}
+.fan button.pk{z-index:3}
+.fan button .no{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2e0b17;border-radius:50%;width:26px;height:26px;font:700 14px/26px 'Alegreya Sans';display:none}
+.fan button.pk .no{display:block}
+.hint{text-align:center;color:#e9d7b5;font-size:15px;margin:4px 0 0}
+.spread{display:grid;gap:clamp(10px,2vw,22px);justify-content:center;margin:22px 0 8px}
+.spread.s1{grid-template-columns:minmax(0,170px)}
+.spread.s3{grid-template-columns:repeat(3,minmax(0,160px))}
+.spread.s5{grid-template-columns:repeat(3,minmax(0,140px));grid-template-areas:". lead ." "crew mission obstacle" ". next ."}
+.pos{text-align:center}
+.pos p{font:15px 'IM Fell English SC',serif;color:var(--gold2);margin:8px 0 0;max-width:none}
+.slot{width:100%;aspect-ratio:3/5;border:0;padding:0;background:none;cursor:pointer;perspective:900px;display:block}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.slot.on .flip{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.side svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 6px #0007)}
+.fr{transform:rotateY(180deg)}
+.slot.on{cursor:default}
+.cf .rn{font:14px 'IM Fell English SC',serif;fill:#1b1416}.cf .nm{font:8.4px 'IM Fell English SC',serif;fill:#1b1416}.cf .bt{font:italic 7px 'IM Fell English',serif;fill:#5d4c4f}
+/* reading log */
+#log{display:grid;gap:16px;margin-top:22px}
+.entry{background:#fbf4e2;color:#231a1c;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;box-shadow:0 6px 0 #00000030}
+.entry .mini svg{width:100%;height:auto;display:block}
+.entry h3{margin:0 0 4px;font-size:24px}
+.entry .pl{font:14px 'IM Fell English SC',serif;color:#7a1f37}
+.entry .say{font-size:17px}
+.entry .kw{font-size:14px;color:#5d4c4f;margin:0 0 8px}
+details{border-top:1px solid #d9c9a8;margin-top:10px;padding-top:6px}
+summary{cursor:pointer;font:16px 'IM Fell English SC',serif;color:#7a1f37;min-height:40px;display:flex;align-items:center}
+dl.facts{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 14px;margin:8px 0 0;font-size:15.5px}
+dl.facts dt{font-weight:700;color:#7a1f37}dl.facts dd{margin:0}
+.sum{background:var(--wine2);border:1.5px solid var(--gold);border-radius:14px;padding:20px 22px}
+.sum h3{color:var(--gold2)}
+.sum ul{margin:0 0 12px;padding-left:20px}
+.sum .seed{font-size:14px;color:#d7c3a0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+/* learn */
+.learn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(18px,3vw,36px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.deckbar{display:flex;height:56px;border-radius:8px;overflow:hidden;border:2px solid var(--ink);margin:10px 0 6px}
+.deckbar div{display:grid;place-items:center;font-size:13px;font-weight:700;color:#231a1c;text-align:center;line-height:1.1;border-right:1.5px solid var(--ink)}
+.deckbar div:last-child{border:0}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:15px 'IM Fell English SC',serif}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl b{font:20px 'IM Fell English SC',serif;color:var(--red);white-space:nowrap}
+.journey{display:grid;gap:14px;margin-top:10px}
+.jrow{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center}
+.jrow h4{margin:0;font:17px 'IM Fell English SC',serif}.jrow h4 span{display:block;font:14px 'Alegreya Sans';color:var(--soft)}
+.jcards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mc{border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.mc svg{width:100%;height:auto;display:block;transition:transform .2s}
+.mc:hover svg{transform:translateY(-4px)}
+.honest{background:var(--wine);color:#f6ead2;border-radius:14px;padding:22px 24px}
+.honest h3{color:var(--gold2)}
+/* codex */
+.cx-top{display:flex;flex-wrap:wrap;align-items:end;gap:14px;justify-content:space-between;margin-bottom:16px}
+.cx-top input{font:16px 'Alegreya Sans';padding:11px 13px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px)}
+.cx{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.cx .mc small{display:block;text-align:center;font-size:13px;color:var(--soft);margin-top:4px}
+.badge{font-size:12px;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-family:'Alegreya Sans'}
+#detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+#detail .big svg{width:100%;height:auto;display:block}
+#detail dl.facts dt{color:var(--red)}
+#detail .rb{margin-top:12px;font-size:14px;color:var(--soft)}
+#detail .rb svg{width:70px;height:auto;vertical-align:middle;margin-right:10px}
+/* how */
+.how ol{padding-left:1.3em;display:grid;gap:14px;margin:0}
+.how code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
+.wbar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px;margin:5px 0}
+.wbar i{display:block;height:12px;border-radius:6px;background:var(--gold)}
+.wbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:860px){.table .wrap{grid-template-columns:minmax(0,1fr)}.oscar{position:static;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;align-items:center;text-align:left}.oscar svg{order:-1}.bubble:after{left:-10px;top:24px;bottom:auto;border:10px solid transparent;border-right-color:#fbf4e2;border-left:0;transform:none}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:62px minmax(0,1fr);padding:14px}#detail{grid-template-columns:minmax(0,1fr)}#detail .big{max-width:200px}.jrow{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dd{margin-bottom:6px}.spread.s5{grid-template-columns:repeat(3,minmax(0,1fr))}.spread.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px}nav.top b{flex:none;font-size:17px}nav.top a{flex:none;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}.flip,.mc svg,.fan button{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="revf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.3 -.59 -.11 0 1 -.3 -.59 -.11 0 1 -.3 -.59 -.11 0 1 0 0 0 1 0"/></filter></svg>
+<nav class="top"><div class="wrap"><b>Oscar's Reading Room</b><a href="#read">Get a reading</a><a href="#learn">Learn tarot</a><a href="#cards">The 22 cards</a><a href="#how">How Oscar shuffles</a></div></nav>
+
+<section class="band table" id="read"><div class="wrap">
+  <aside class="oscar">
+    <div class="bubble" id="bubble" aria-live="polite"><b>Oscar</b><span id="say">Welcome, traveler. My crystal ball sees the past clearly. The future? That part is yours. Ask me something and we'll read the cards together.</span></div>
+    <svg viewBox="0 0 240 300" role="img" aria-label="Oscar, a gold and silver knight robot with an egg-shaped head and one eye, holding his crystal ball">
+      <ellipse cx="120" cy="290" rx="80" ry="8" fill="#00000040"/>
+      <circle class="glow" cx="120" cy="212" r="56" fill="#8fc9d8" opacity=".35"/>
+      <path d="M92 250h56l10 34h-76z" fill="#c9ccd2" stroke="#1b1416" stroke-width="3"/>
+      <path d="M80 222h80l8 30H72z" fill="#e0b04a" stroke="#1b1416" stroke-width="3"/>
+      <path d="M86 196h68l6 30H80z" fill="#c9ccd2" stroke="#1b1416" stroke-width="3"/>
+      <path d="M78 118q42-14 84 0l-6 80H84z" fill="#e0b04a" stroke="#1b1416" stroke-width="3"/>
+      <path d="M96 126q24-8 48 0l-4 46h-40z" fill="#dfe2e6" stroke="#1b1416" stroke-width="2.5"/>
+      <circle cx="120" cy="150" r="14" fill="#1b1416"/><circle cx="120" cy="150" r="9" fill="#3a2a30"/>
+      <path d="M78 124l-24 40 34 40" fill="none" stroke="#1b1416" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M78 124l-24 40 34 40" fill="none" stroke="#c9ccd2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M162 124l24 40-34 40" fill="none" stroke="#1b1416" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M162 124l24 40-34 40" fill="none" stroke="#c9ccd2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="120" cy="212" r="32" fill="#eef4f7" stroke="#1b1416" stroke-width="3"/>
+      <circle cx="120" cy="212" r="26" fill="#cfe6ee"/>
+      <path d="M100 206q10-14 26-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="132" cy="220" r="8" fill="#b9a6e0" opacity=".7"/><circle cx="112" cy="224" r="5" fill="#e98aa8" opacity=".5"/>
+      <circle cx="88" cy="206" r="9" fill="#e0b04a" stroke="#1b1416" stroke-width="3"/><circle cx="152" cy="206" r="9" fill="#e0b04a" stroke="#1b1416" stroke-width="3"/>
+      <path d="M120 6l8 14h-16z" fill="#e0b04a" stroke="#1b1416" stroke-width="2.5"/>
+      <ellipse cx="120" cy="66" rx="42" ry="52" fill="#dfe2e6" stroke="#1b1416" stroke-width="3"/>
+      <path d="M84 40q36-26 72 0" fill="none" stroke="#e0b04a" stroke-width="7"/>
+      <ellipse cx="120" cy="66" rx="20" ry="18" fill="#fff" stroke="#1b1416" stroke-width="3"/>
+      <circle cx="122" cy="68" r="10" fill="#4f8fb0"/><circle cx="122" cy="68" r="5" fill="#1b1416"/><circle cx="126" cy="64" r="2.5" fill="#fff"/>
+      <path d="M104 98q16 8 32 0" fill="none" stroke="#1b1416" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </aside>
+
+  <div>
+    <h1>Let Oscar read your cards</h1>
+    <p>Tell Oscar what's on your mind. Your words, your topic and today's date set how the deck is shuffled, so the same question on the same day gives the same cards. Then you pick the cards yourself.</p>
+    <form class="ask" id="ask" autocomplete="off">
+      <div class="row2">
+        <div><label class="t" for="nm">Your name</label><input type="text" id="nm" maxlength="40" placeholder="Optional"></div>
+        <div><label class="t" for="q">Your question</label><textarea id="q" maxlength="240" placeholder="What should I focus on for my science project?"></textarea></div>
+      </div>
+      <fieldset><legend>What's it about?</legend><div class="chips" id="topics"></div></fieldset>
+      <fieldset><legend>How are you feeling?</legend><div class="chips" id="feels"></div></fieldset>
+      <fieldset><legend>Choose a spread</legend><div class="chips" id="spreads"></div></fieldset>
+      <div class="go">
+        <button class="btn" type="submit">Shuffle the deck</button>
+        <label class="tog"><input type="checkbox" id="rev" checked> Let Reverse Bots appear (upside-down cards)</label>
+      </div>
+    </form>
+    <div id="stage"></div>
+  </div>
+</div></section>
+
+<section class="band learn" id="learn"><div class="wrap">
+  <h2>What is tarot?</h2>
+  <p>Tarot is a deck of 78 picture cards. It started as a card game in Italy about 600 years ago. Over time people began using the pictures to tell stories and think through questions. Each card is a symbol, and a reading is the story those symbols make when they land together.</p>
+  <div class="grid">
+    <div class="panel">
+      <h3>The deck: 22 + 56 = 78</h3>
+      <p>"Arcana" comes from the Latin <i>arcanum</i>, meaning secret. The <b>Major Arcana</b> are 22 big life lessons, numbered 0 to XXI. The <b>Minor Arcana</b> are 56 everyday moments split into four suits, like a regular deck of playing cards plus one extra face card.</p>
+      <div class="deckbar" role="img" aria-label="Bar showing 22 Major Arcana cards and 14 cards in each of four suits">
+        <div style="width:28.2%;background:var(--gold)">22 Major</div>
+        <div style="width:17.95%;background:#e98a5a">14 Wands</div>
+        <div style="width:17.95%;background:var(--sky)">14 Cups</div>
+        <div style="width:17.95%;background:#c9ccd2">14 Swords</div>
+        <div style="width:17.95%;background:#a8c97a">14 Pentacles</div>
+      </div>
+      <div class="legend"><span>Big lessons</span><span>Everyday moments (Minor Arcana)</span></div>
+      <table class="stack" style="margin-top:14px">
+        <thead><tr><th>Suit</th><th>Element</th><th>It's about</th></tr></thead>
+        <tbody>
+          <tr><td>Wands</td><td>Fire</td><td>Energy, ideas, getting started</td></tr>
+          <tr><td>Cups</td><td>Water</td><td>Feelings, friends, family</td></tr>
+          <tr><td>Swords</td><td>Air</td><td>Thinking, truth, conflict</td></tr>
+          <tr><td>Pentacles</td><td>Earth</td><td>Work, money, things you build</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Each suit runs Ace to 10, then four court cards: Page, Knight, Queen and King.</p>
+    </div>
+    <div class="panel">
+      <h3>A short history</h3>
+      <ol class="tl">
+        <li><b>1370s</b><span>Playing cards arrive in Europe, likely by way of the Mamluk empire in Egypt.</span></li>
+        <li><b>1440s</b><span>Italian nobles add a fifth suit of picture cards called <i>trionfi</i> (triumphs, where "trump" comes from). Hand-painted decks like the Visconti-Sforza are made for the dukes of Milan.</span></li>
+        <li><b>1600s</b><span>The game <i>tarocchi</i> spreads. Printers in France settle a standard design, the Tarot de Marseille, printed from carved woodblocks. People in France still play tarot as a game today.</span></li>
+        <li><b>1781</b><span>Antoine Court de Gébelin claims tarot holds secret wisdom from ancient Egypt. There was no evidence for this, but the story stuck.</span></li>
+        <li><b>1789</b><span>A Paris fortune-teller called Etteilla publishes the first deck designed for fortune-telling.</span></li>
+        <li><b>1909</b><span>Artist Pamela Colman Smith paints all 78 cards for Arthur Edward Waite. Published by Rider in London, the Rider-Waite-Smith deck put a full scene on every card, even the small ones. Most modern decks, including this one, follow her pictures.</span></li>
+        <li><b>Today</b><span>There are thousands of themed decks. Artists keep redrawing the same 22 big ideas in their own worlds. That's what the LivingBots deck does.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:clamp(18px,3vw,36px)">
+    <div class="panel">
+      <h3>How a reading works</h3>
+      <p><b>1. Ask an open question.</b> "What should I focus on?" works better than "Will I win?" Tarot is a thinking tool, not a yes or no machine.</p>
+      <p><b>2. Shuffle and choose.</b> The reader shuffles, and the person asking often picks or cuts the cards.</p>
+      <p><b>3. Lay a spread.</b> Each spot in the layout has a job, like Past, Present or Path. The same card means something a little different in each spot.</p>
+      <p><b>4. Read the picture first.</b> Readers look at what is happening on the card: who is standing, what they hold, the colours, the weather. Then they connect it to the question.</p>
+      <p style="margin:0"><b>5. Read the cards together.</b> Cards talk to each other. Lots of big Major cards means a big moment. Lots of upside-down cards means something is blocked.</p>
+    </div>
+    <div class="panel">
+      <h3>Upside down = Reverse Bot</h3>
+      <p>When a card lands upside down, it's called <b>reversed</b>. Readers treat it as the card's energy being blocked, turned inward, or overdone. Some readers skip reversals entirely.</p>
+      <p>In the LivingBots deck, a reversed card shows that bot's <b>Reverse Bot</b>: the darker version from the other dimension that whispers doubts and fears. The card turns black with white lines, just like the Reverse Bots. You can switch them off above.</p>
+      <h3 style="margin-top:18px">Numbers and Roman numerals</h3>
+      <p style="margin:0">The Major Arcana use Roman numerals: I is 1, V is 5, X is 10, so XIV is 10 + 4 = 14. The Fool is 0. In the Rider-Waite-Smith deck Strength is VIII and Justice is XI. Older Marseille decks have them the other way around.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:clamp(18px,3vw,36px)">
+    <h3>The Fool's Journey: Zero meets the crew</h3>
+    <p>Many readers see the 22 cards as one story. The Fool (card 0) is a traveler who walks through the other 21 cards, meeting a teacher at each one, until reaching The World. They often lay them in three rows of seven. In the LivingBots deck, the traveler is Zero, the new bot from Planet Binary, meeting the crew one by one. Tap any card to learn it.</p>
+    <div class="journey" id="journey"></div>
+  </div>
+
+  <div class="honest" style="margin-top:clamp(18px,3vw,36px)">
+    <h3>Can the cards really see the future?</h3>
+    <p>No. Scientists have tested fortune-telling and there is no evidence it predicts anything. The cards come up at random. So why do people still use tarot? Because a random picture can make you think about your question in a new way. It's like a story prompt for your own life.</p>
+    <p style="margin:0">Oscar puts it this way: "My crystal ball sees the past. I can show you pictures. You decide what to build next."</p>
+  </div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+  <div class="cx-top">
+    <div><h2>The 22 cards</h2><p style="margin:0">Each card shows the classic Rider-Waite-Smith picture, the meaning, and the LivingBots bot cast in that role.</p></div>
+    <input type="search" id="find" placeholder="Search a card, bot or idea" aria-label="Search cards">
+  </div>
+  <div class="cx" id="cx"></div>
+  <div id="detail" aria-live="polite"></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <h2>How Oscar shuffles</h2>
+  <p>Oscar's deck isn't fully random, and it isn't rigged either. It's <b>random but calculated</b>, using the same tricks programmers use in games. Here's what happened in your last reading.</p>
+  <div class="grid learn" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(18px,3vw,36px)">
+    <ol>
+      <li><b>Your words become a number.</b> Your name, question, topic, feeling, spread and today's date are joined into one line of text. A <i>hash function</i> turns that text into a big number called a <b>seed</b>. Change one letter and the seed changes completely.<br>Seed: <code id="hSeed">none yet</code></li>
+      <li><b>The seed starts a random number generator.</b> A computer can't flip a real coin, so it uses a formula that makes numbers that look random. The same seed always gives the same numbers. That's why the same question on the same day gives the same reading.</li>
+      <li><b>Some cards get a little heavier.</b> Every card starts with a weight of 1. Your topic, your feeling and certain words in your question add weight to cards that fit. Heavier cards are more likely to reach the fan, but any card can still show up.</li>
+      <li><b>Nine cards reach the fan, and you choose.</b> The weighted draw pulls nine cards, mixes their order, and you pick from them. Then each card gets its own coin flip for upside down.<br>Reversal chance: <code id="hRev">none yet</code></li>
+    </ol>
+    <div class="panel"><h3>Weights in your fan</h3><div id="hW"><p style="margin:0">Shuffle a reading to see which cards got heavier and why.</p></div></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">LivingBots tarot by Tim Livingston. Card meanings follow the traditional Rider-Waite-Smith reading, retold for students. Card art here is simple symbol art standing in for the final bot illustrations.</div></footer>
+
+<script>
+{
+const K='#1b1416',W='#fbf4e2',Y='#f2c230',B='#8fc9d8',R='#c8372d',G='#d9a52b',S='#b8bcc2',O='#e2793a',Gn='#7fae3e',P='#8a5cc0',Pk='#e98aa8';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+
+const spokes=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,x=50+34*Math.cos(a),y=66+34*Math.sin(a),tx=50+28*Math.cos(a+Math.PI/8),ty=69+28*Math.sin(a+Math.PI/8);return `<path d="M50 66L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${K}" stroke-width="1.2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="${K}">${i%2}</text>`}).join('');
+const sunRays=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(50+22*Math.cos(a)).toFixed(1)} ${(36+22*Math.sin(a)).toFixed(1)}L${(50+30*Math.cos(a)).toFixed(1)} ${(36+30*Math.sin(a)).toFixed(1)}" stroke="${O}" stroke-width="3"/>`}).join('');
+const inf=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0C-8-10-22-8-22 0C-22 8-8 10 0 0C8-10 22-8 22 0C22 8 8 10 0 0Z" fill="none" stroke="${K}" stroke-width="2.5"/>`;
+const eye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${W}" stroke="${K}"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="${K}"/>`;
+
+const GL=[
+`<circle cx="74" cy="26" r="15" fill="${Y}" stroke="${K}" stroke-width="1.5"/><circle cx="18" cy="40" r="2" fill="${S}"/><circle cx="25" cy="48" r="2.5" fill="${S}"/><rect x="11" y="30" width="4" height="4" fill="${S}"/><path d="M0 132V94h58l8 38z" fill="#c9a979" stroke="${K}" stroke-width="1.5"/><path d="M14 94v-7m0 0c-3-3-6-2-7 0m7 0c3-3 6-2 7 0" stroke="${Gn}" stroke-width="1.6" fill="none"/><rect x="34" y="64" width="24" height="24" fill="${S}" stroke="${K}" stroke-width="1.6"/><path d="M34 72h8v8h-8z" fill="#8f949c"/><text x="47" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="${Y}" stroke="${K}" stroke-width=".5">0</text><path d="M58 70l10-8" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>`,
+`${inf(50,24,1)}<path d="M40 88h20l-4-34H44z" fill="${S}" stroke="${K}" stroke-width="1.5"/>${eye(45,50,5)}${eye(55,50,5)}<path d="M41 44q4-4 8 0M51 44q4-4 8 0" stroke="${P}" stroke-width="2" fill="none"/><path d="M56 64l14-22M44 64L30 80" stroke="${K}" stroke-width="2"/><rect x="6" y="96" width="88" height="10" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M12 84h10l-2 8h-6z" fill="${G}" stroke="${K}"/><path d="M17 92v4" stroke="${K}"/><path d="M28 96l8-14" stroke="#7a4b23" stroke-width="3"/><path d="M70 96V78M66 89h8" stroke="${K}" stroke-width="2"/><circle cx="84" cy="89" r="6" fill="${G}" stroke="${K}"/><path d="M80 91l4-6 4 6-7-3h6z" fill="none" stroke="${K}" stroke-width=".7"/><g fill="${R}"><circle cx="16" cy="120" r="4"/><circle cx="34" cy="124" r="4"/><circle cx="66" cy="122" r="4"/><circle cx="84" cy="120" r="4"/></g>`,
+`<rect x="8" y="16" width="16" height="116" fill="${K}"/><text x="16" y="62" text-anchor="middle" font-size="12" fill="${W}">B</text><rect x="76" y="16" width="16" height="116" fill="${W}" stroke="${K}"/><text x="84" y="62" text-anchor="middle" font-size="12" fill="${K}">J</text><circle cx="16" cy="12" r="6" fill="${B}" stroke="${K}"/><circle cx="84" cy="12" r="6" fill="${B}" stroke="${K}"/><path d="M30 30q6-6 12 0M58 30q6-6 12 0M34 22q16-10 32 0" stroke="#4f8fb0" stroke-width="1.6" fill="none"/><path d="M28 92a22 22 0 0 1 44 0z" fill="#7d8f9c" stroke="${K}" stroke-width="1.5"/><path d="M38 80h24M33 88h34" stroke="${K}" stroke-width=".8"/>${eye(50,86,6)}<rect x="37" y="96" width="26" height="18" fill="${W}" stroke="${K}"/><text x="50" y="108" text-anchor="middle" font-size="6.5" fill="${K}">01001</text><circle cx="50" cy="124" r="6" fill="${B}" stroke="${K}"/>`,
+`<path d="M0 116c20-8 30 8 50 0s30-8 50 0v16H0z" fill="${B}" stroke="${K}"/><g fill="${Pk}" stroke="${K}" stroke-width="1"><ellipse cx="50" cy="92" rx="8" ry="17" transform="rotate(-40 50 108)"/><ellipse cx="50" cy="92" rx="8" ry="17" transform="rotate(40 50 108)"/><ellipse cx="50" cy="90" rx="8" ry="18"/></g><g fill="${Pk}" stroke="${K}" stroke-width=".8"><circle cx="16" cy="104" r="5"/><circle cx="86" cy="100" r="5"/></g><path d="M28 46l6-20 8 12 8-16 8 16 8-12 6 20z" fill="${G}" stroke="${K}" stroke-width="1.5"/><circle cx="41" cy="39" r="2.6" fill="${R}"/><circle cx="50" cy="36" r="3.2" fill="${B}"/><circle cx="59" cy="39" r="2.6" fill="${R}"/><rect x="46" y="52" width="8" height="8" fill="${B}" stroke="${K}" transform="rotate(45 50 56)"/>`,
+`<rect x="18" y="18" width="64" height="106" fill="#9a8f86" stroke="${K}" stroke-width="1.5"/><path d="M18 30l-8-8M82 30l8-8" stroke="${K}" stroke-width="3"/><path d="M36 54V38a14 12 0 0 1 28 0v16z" fill="${S}" stroke="${K}" stroke-width="1.5"/>${eye(50,45,6)}<rect x="34" y="58" width="32" height="34" fill="${S}" stroke="${K}"/><path d="M38 66l12 8 12-8M38 76l12 8 12-8" fill="none" stroke="${K}" stroke-width="2"/><circle cx="50" cy="106" r="12" fill="${S}" stroke="${K}" stroke-width="1.5"/><path d="M40 106h20" stroke="${K}"/>`,
+`<rect x="4" y="12" width="16" height="120" fill="#8d8a86" stroke="${K}"/><rect x="80" y="12" width="16" height="120" fill="#8d8a86" stroke="${K}"/><g fill="${Gn}"><circle cx="12" cy="30" r="2"/><circle cx="12" cy="44" r="2"/><circle cx="88" cy="30" r="2"/><circle cx="88" cy="44" r="2"/></g><path d="M36 50V34a14 12 0 0 1 28 0v16z" fill="#efe6cf" stroke="${K}" stroke-width="1.5"/><circle cx="50" cy="41" r="5" fill="${W}" stroke="${K}"/><path d="M45 40h10" stroke="${K}" stroke-width="2.5"/><path d="M38 50q12 28 24 0z" fill="${O}" stroke="${K}"/><rect x="34" y="66" width="32" height="30" fill="#efe6cf" stroke="${K}"/><path d="M44 72h12l-6 10z" fill="${O}" stroke="${K}" stroke-width=".8"/><g stroke="${S}" stroke-width="4" stroke-linecap="round"><path d="M30 126l40-18M30 108l40 18"/></g><g fill="none" stroke="${K}" stroke-width="1.2"><circle cx="30" cy="126" r="4"/><circle cx="70" cy="126" r="4"/><circle cx="30" cy="108" r="4"/><circle cx="70" cy="108" r="4"/></g>`,
+`<g stroke="${O}" stroke-width="2"><path d="M50 4v8M24 12l5 6M76 12l-5 6M14 32h8M78 32h8"/></g><path d="M50 54C38 42 22 34 28 22s22-4 22 6c0-10 16-18 22-6s-10 20-22 32z" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M28 34h10l3-7 4 13 3-6h22" stroke="${W}" stroke-width="1.8" fill="none"/><path d="M50 132v-22L28 92M50 110l22-18" stroke="#b98a5a" stroke-width="5" fill="none"/><path d="M22 92v-8" stroke="#7a4b23" stroke-width="3"/><path d="M22 86c-6-6-8-12-2-14 3-1 5 2 6 4 1-2 3-5 6-4 6 2 4 8-2 14l-4 4z" fill="${R}" stroke="${K}" transform="translate(-4 -10)"/><path d="M78 96V60M72 70h12" stroke="${K}" stroke-width="3"/><circle cx="78" cy="68" r="3" fill="${Pk}" stroke="${K}"/>`,
+`<rect width="100" height="26" fill="#22345a"/><g fill="${W}"><circle cx="12" cy="8" r="1.5"/><circle cx="34" cy="16" r="1.5"/><circle cx="58" cy="7" r="1.5"/><circle cx="80" cy="15" r="1.5"/><circle cx="92" cy="6" r="1.5"/></g><path d="M38 60l4-14 6 8h4l6-8 4 14-12 14z" fill="${O}" stroke="${K}" stroke-width="1.5"/><rect x="40" y="52" width="20" height="6" fill="${K}"/><path d="M44 66l6 4 6-4" stroke="${W}" fill="none"/><path d="M36 76h28v16H36z" fill="${W}" stroke="${K}"/><path d="M38 80l6 6 6-6 6 6 6-6" stroke="#2f5fa8" fill="none" stroke-width="2"/><path d="M64 62l14-22" stroke="${S}" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="38" r="4" fill="none" stroke="${S}" stroke-width="3"/><circle cx="28" cy="112" r="15" fill="${K}"/><circle cx="28" cy="112" r="6" fill="#444"/><circle cx="72" cy="112" r="15" fill="${W}" stroke="${K}" stroke-width="1.5"/><circle cx="72" cy="112" r="6" fill="${S}"/>`,
+`${inf(50,18,.8)}<rect x="8" y="40" width="84" height="9" fill="#7a5a3a" stroke="${K}" stroke-width="1.2"/><path d="M50 124c-22 0-26-20-14-36 2 10 8 12 8 12-2-14 6-26 14-32-2 12 12 18 12 34 0 14-8 22-20 22z" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M50 122c-8 0-10-8-5-15 1 4 4 5 4 5 0-6 3-10 6-12 0 6 5 8 5 14s-4 8-10 8z" fill="${Y}"/><path d="M14 49v30" stroke="#6b6e74" stroke-width="6"/><path d="M86 49v30" stroke="#6b6e74" stroke-width="6"/><path d="M14 112l3-8 3 8z" fill="${Gn}" stroke="${K}" stroke-width=".8"/>`,
+`<g fill="${W}"><circle cx="14" cy="12" r="1.4"/><circle cx="36" cy="24" r="1.2"/><circle cx="86" cy="18" r="1.4"/><circle cx="74" cy="8" r="1"/></g><path d="M0 132l30-36 18 14 22-30 30 52z" fill="${W}" stroke="${K}"/><path d="M34 124V40" stroke="#b98a5a" stroke-width="3.5"/><circle cx="62" cy="48" r="22" fill="${B}" opacity=".25"/><circle cx="62" cy="48" r="13" fill="#e6f0f5" stroke="${G}" stroke-width="2.5"/><path d="M62 40l6 10H56zM62 56l6-10H56z" fill="${Y}"/><path d="M62 61v14" stroke="${S}" stroke-width="3"/>`,
+`<g fill="${W}" opacity=".9"><circle cx="10" cy="12" r="8"/><circle cx="90" cy="12" r="8"/><circle cx="10" cy="122" r="8"/><circle cx="90" cy="122" r="8"/></g><circle cx="10" cy="12" r="4" fill="${O}"/><circle cx="90" cy="12" r="4" fill="${B}"/><circle cx="10" cy="122" r="4" fill="${S}"/><circle cx="90" cy="122" r="4" fill="${Gn}"/><circle cx="50" cy="66" r="34" fill="${Y}" stroke="${K}" stroke-width="2"/>${spokes}<circle cx="50" cy="66" r="11" fill="#f7e08a" stroke="${G}" stroke-width="2.5"/><circle cx="50" cy="66" r="4" fill="${S}" stroke="${K}"/>`,
+`<path d="M44 14h12l-2 62h-8z" fill="${Y}" opacity=".9"/><path d="M50 4l4 10h-8z" fill="${Y}"/><path d="M16 84h68" stroke="${K}" stroke-width="2.5"/><circle cx="18" cy="84" r="7" fill="${Y}" stroke="${K}"/><circle cx="82" cy="84" r="7" fill="${Y}" stroke="${K}"/><g stroke="${Y}" stroke-width="1.5"><path d="M18 72v-6M8 78l-5-3M28 78l5-3M82 72v-6M72 78l-5-3M92 78l5-3"/></g><path d="M36 100l4-8 4 6 6-10 6 10 4-6 4 8" fill="none" stroke="${G}" stroke-width="2"/><path d="M32 108q18-14 36 0q-18 14-36 0z" fill="${W}" stroke="${K}"/><circle cx="50" cy="108" r="4" fill="${K}"/><circle cx="50" cy="124" r="7" fill="${S}" stroke="${K}"/>`,
+`<rect width="100" height="10" fill="#7a6a5a"/><g stroke="${K}" stroke-width="2.5" stroke-linecap="round"><path d="M50 10v30M50 40L36 24M50 40L64 24"/></g><rect x="36" y="40" width="28" height="22" fill="${S}" stroke="${K}" stroke-width="1.5"/>${eye(44,51,4)}<circle cx="56" cy="51" r="5" fill="${P}" stroke="${K}"/><circle cx="50" cy="76" r="14" fill="none" stroke="${Y}" stroke-width="3"/><path d="M18 80l8 10-6 2 8 12M82 80l-8 10 6 2-8 12" stroke="${Y}" stroke-width="2.5" fill="none"/><g fill="#8a95a3"><ellipse cx="22" cy="124" rx="24" ry="10"/><ellipse cx="74" cy="126" rx="30" ry="10"/></g>`,
+`<rect x="8" y="50" width="16" height="82" fill="#6d6d74"/><rect x="76" y="50" width="16" height="82" fill="#6d6d74"/><path d="M8 50l8-8 8 8M76 50l8-8 8 8" fill="#6d6d74"/><path d="M28 132a22 22 0 0 1 44 0z" fill="${Y}"/><g stroke="${Y}" stroke-width="2"><path d="M50 104v-6M34 112l-4-4M66 112l4-4"/></g><path d="M50 46H36v28h14z" fill="${R}" stroke="${W}"/><path d="M50 46a14 14 0 0 1 0 28z" fill="${W}"/><g fill="${W}"><rect x="28" y="30" width="5" height="5"/><rect x="22" y="40" width="4" height="4"/></g><g fill="none" stroke="${W}"><circle cx="70" cy="32" r="3"/><circle cx="76" cy="42" r="2.5"/></g><path d="M50 18v26" stroke="${W}" stroke-width="1.5"/><path d="M50 18l16 5-16 5z" fill="${W}"/><path d="M54 21l3 4h-6z" fill="${K}"/>`,
+`<rect y="100" width="100" height="32" fill="#4f8fb0"/><path d="M70 100a10 10 0 0 1 20 0z" fill="${O}"/><g stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M28 28l42 62M72 28L30 90"/></g><path d="M16 18l22 8-6 18z" fill="${S}" stroke="${K}"/><path d="M84 18l-22 8 6 18z" fill="${S}" stroke="${K}"/><path d="M36 34l5 5 5-5 5 5 5-5 5 5 5-5" stroke="${Y}" stroke-width="2.5" fill="none"/>${eye(50,24,5)}<circle cx="50" cy="59" r="4" fill="${S}" stroke="${K}"/><path d="M30 90q-6 8 0 16" stroke="${S}" stroke-width="3" fill="none"/><rect x="62" y="86" width="24" height="12" fill="${S}" stroke="${K}"/><path d="M64 92l3-3 3 3 3-3 3 3 3-3 3 3" stroke="${Gn}" fill="none"/>`,
+`<path d="M8 132V24q42-24 84 0v108z" fill="${W}" opacity=".07"/><circle cx="84" cy="84" r="9" fill="${Y}" opacity=".35"/><rect x="80" y="80" width="8" height="10" fill="${Y}" stroke="${G}"/><rect x="34" y="80" width="32" height="28" fill="#55504a" stroke="${W}" stroke-width=".8"/><rect x="40" y="30" width="20" height="16" fill="#1c1c22" stroke="${G}" stroke-width="1.2"/><ellipse cx="50" cy="46" rx="26" ry="6" fill="#1c1c22" stroke="${G}" stroke-width="1.2"/><path d="M24 46q-8-10 2-16M76 46q8-10-2-16" stroke="${W}" stroke-width="2" fill="none"/><path d="M38 52v20M44 52v24M56 52v24M62 52v20" stroke="${W}" stroke-width="2"/><rect x="16" y="98" width="12" height="14" fill="${S}"/><rect x="72" y="98" width="12" height="14" fill="${S}"/><g fill="none" stroke="${Gn}" stroke-width="2"><ellipse cx="22" cy="116" rx="11" ry="5"/><ellipse cx="78" cy="116" rx="11" ry="5"/><path d="M34 100q-10 6-12 11M66 100q10 6 12 11"/></g>`,
+`<path d="M0 132v-12h100v12z" fill="#55565e"/><path d="M84 0L70 22h9L66 44" stroke="${Y}" stroke-width="3" fill="none"/><rect x="32" y="34" width="36" height="84" fill="${O}" stroke="${K}" stroke-width="1.5"/><g fill="${Y}">${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${38+c*14}" y="${60+r*18}" width="10" height="12"/>`).join('')).join('')}</g><g fill="${W}">${[0,1,2].map(i=>`<circle cx="50" cy="${40+i*7}" r="2.5"/>`).join('')}</g><rect x="58" y="18" width="24" height="10" fill="${G}" stroke="${K}" transform="rotate(24 70 23)"/><g fill="${G}">${[0,1,2,3,4,5].map(i=>`<circle cx="32" cy="${40+i*14}" r="1.6"/><circle cx="68" cy="${40+i*14}" r="1.6"/>`).join('')}</g><g fill="${K}"><rect x="12" y="44" width="10" height="10"/><rect x="80" y="62" width="10" height="10"/><rect x="14" y="78" width="10" height="10"/></g><g fill="${Y}"><circle cx="17" cy="49" r="2"/><circle cx="85" cy="67" r="2"/><circle cx="19" cy="83" r="2"/></g><rect x="26" y="118" width="48" height="5" fill="${S}" stroke="${K}"/>`,
+`<path d="M0 50q25-30 50-10t50-10v30q-25-10-50 0T0 70z" fill="#7fd1b9" opacity=".3"/><path d="M50 4l5 13 13-5-8 12 12 6-14 2 2 14-10-10-10 10 2-14-14-2 12-6-8-12 13 5z" fill="${Y}"/><g fill="${W}">${[[12,14],[86,12],[20,40],[80,40],[10,64],[90,62],[50,58]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')}</g><rect y="96" width="100" height="36" fill="#d3e9f0"/><path d="M0 104q20-6 40 2v26H0z" fill="${W}"/><g fill="${Pk}"><circle cx="10" cy="112" r="2.5"/><circle cx="22" cy="118" r="2.5"/><circle cx="14" cy="124" r="2.5"/></g><path d="M50 74l-12 22h24z" fill="#cfd3d8" stroke="${K}"/><path d="M50 82l3 4h-6zM50 80v10" stroke="${R}" fill="${R}"/><path d="M42 74q8-10 16 0" fill="${S}" stroke="${K}"/><path d="M36 92l-10 6M64 92l10 6" stroke="${G}" stroke-width="4"/><path d="M24 100q-2 8 0 14M76 100q2 8 0 14" stroke="${B}" stroke-width="2" fill="none"/>`,
+`<path d="M8 132V60h14v72zM78 132V60h14v72z" fill="#6d6d74"/><circle cx="50" cy="32" r="20" fill="${Y}"/><circle cx="58" cy="28" r="17" fill="#2a3a5a"/><circle cx="50" cy="76" r="20" fill="${B}" opacity=".25"/><circle cx="50" cy="76" r="10" fill="#e6f0f5" stroke="${G}" stroke-width="2"/><circle cx="50" cy="76" r="8" fill="${Y}" opacity=".55"/><path d="M0 104h100v28H0z" fill="#3f6f95"/><path d="M10 112q8-4 16 0M64 120q8-4 16 0M30 126q8-4 16 0" stroke="${W}" opacity=".5" fill="none"/><path d="M50 104q-10-8 0-16" stroke="${W}" opacity=".5" fill="none"/><rect x="44" y="108" width="12" height="9" fill="${K}" stroke="${W}"/><path d="M44 110l-5-4M56 110l5-4" stroke="${W}"/><circle cx="50" cy="112" r="1.6" fill="${W}"/><path d="M28 98l-6-8M72 98l6-8" stroke="${S}" stroke-width="3"/>`,
+`${sunRays}<circle cx="50" cy="36" r="19" fill="#f7c948" stroke="${K}" stroke-width="1.5"/><circle cx="44" cy="33" r="2" fill="${K}"/><circle cx="56" cy="33" r="2" fill="${K}"/><path d="M43 41q7 6 14 0" stroke="${K}" fill="none" stroke-width="1.5"/><g stroke="${Gn}" stroke-width="2"><path d="M14 132v-26M86 132v-30M30 132v-14M70 132v-16"/></g><g stroke="${K}" stroke-width=".8">${[[14,104,8],[86,100,8],[30,116,6],[70,114,6]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${O}"/><circle cx="${p[0]}" cy="${p[1]}" r="${p[2]*.45}" fill="#5a3a1a"/>`).join('')}</g><ellipse cx="40" cy="72" rx="12" ry="7" fill="${W}" opacity=".75" stroke="${K}" stroke-width=".6"/><ellipse cx="60" cy="72" rx="12" ry="7" fill="${W}" opacity=".75" stroke="${K}" stroke-width=".6"/><ellipse cx="50" cy="86" rx="16" ry="9" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M44 78v16M52 77v18M60 79v13" stroke="${K}" stroke-width="3"/><path d="M66 86l8 2-8 2z" fill="${K}"/><path d="M50 62l6 10H44z" fill="${S}" stroke="${K}"/>`,
+`<path d="M0 132v-22q50-16 100 0v22z" fill="#2f5fa8"/><path d="M0 120q50-14 100 0" stroke="${W}" fill="none" opacity=".6"/><rect x="45" y="8" width="11" height="62" rx="5.5" fill="#d9b27c" stroke="${K}" transform="rotate(32 50 40)"/><path d="M60 28l30 8-30 8z" fill="${W}" stroke="${K}"/><path d="M66 32l3 3M66 39l3-3M74 34l3 3M74 39l3-2" stroke="${R}"/><g stroke="${K}" stroke-width=".8">${[22,50,78].map((x,i)=>`<rect x="${x-8}" y="${96-i%2*6}" width="16" height="14" fill="${S}"/><circle cx="${x}" cy="${103-i%2*6}" r="3" fill="${Y}"/><path d="M${x-8} ${98-i%2*6}l-6-8M${x+8} ${98-i%2*6}l6-8" stroke-width="2"/>`).join('')}</g>`,
+`<g fill="${R}"><circle cx="10" cy="10" r="6"/></g><circle cx="90" cy="10" r="6" fill="${B}"/><circle cx="10" cy="122" r="6" fill="${Y}"/><circle cx="90" cy="122" r="6" fill="${O}"/><circle cx="50" cy="66" r="38" fill="none" stroke="${G}" stroke-width="6" stroke-dasharray="9 3"/><circle cx="50" cy="66" r="44" fill="none" stroke="${K}" stroke-width=".8"/><circle cx="50" cy="66" r="32" fill="none" stroke="${K}" stroke-width=".8"/><path d="M40 46q10-20 20 0" stroke="${P}" stroke-width="6" fill="none"/><circle cx="50" cy="66" r="18" fill="${S}" stroke="${K}" stroke-width="1.5"/><path d="M38 58l12-6 12 6M32 70h36M38 78l12 6 12-6M50 48v36" stroke="${K}" stroke-width=".7" fill="none"/>${eye(50,63,5)}<path d="M44 72q6 6 12 0" fill="${P}" stroke="${K}"/><path d="M32 66H16M68 66h16" stroke="${S}" stroke-width="3"/>`
+];
+const BGS=[B,Y,'#cfe3e8','#f4e7a8',O,'#c9c2b6','#f7dc7a',B,Y,'#2b3550',B,'#a83a32','#d9e6ea',K,B,K,'#20202e','#22345a','#2a3a5a',Y,B,'#e3f0f4'];
+
+const SHEET={
+scene:["The crater rim on Planet Vector, just after the crash. Zero steps toward the edge, curious, while Planet Binary shines behind him as one single light and Alpha's open hand reaches in.","Her workbench at headquarters. Beta waves one fanned hand up and points the other down, bucket head hinged open mid-idea, four suit objects on the bench.","The comms room, the oldest corner of the base. Echo sits between two signal towers, shell closed, one big eye peeking out, a scroll of decoded binary in front of her.","A lush river valley on Planet Vector. India sits in lotus pose among lotus flowers, trunk raised high, small bots gathered safe in her shade.","The command chair at headquarters. Alpha sits with a map of Planet Vector behind him, assembling a crew roster. Feet down, posture firm.","Papa's old workshop. He sits on a throne of simple old parts, stroking his orange beard, teaching the twins Alpha and Beta who kneel to listen.","A garden path at dusk that splits two ways. Romeo kneels and offers a flower with propeller hands. Juliet grins, hand on her sword, her path leading toward Planet Cipher.","The launch pad. Foxtrot stands at his jet, helmet on, wrench raised like a scepter. Two engines, one black and one white, pull different ways.","The newspaper fire. November holds up a burning beam with one arm while the crew walks under. Calm face, thumbs up, axe on his shoulder.","A snowy peak at night. Oscar stands alone holding his crystal ball out like a lantern, his empty chest socket showing, the past swirling in the glass.","The foothills. Lima meditates in her glowing gold bubble at the center of a turning wheel while bots ride its edge up and down.","The moon lookout. Zulu balances on her single wheel, one orb hand raised like a sword of light, light spreading evenly both ways like scales.","Hanging off a cliff in a storm. Sierra hangs upside down by one tripod leg, perfectly calm, lens aimed at the storm to get the shot.","Sunrise between two towers. Kilo walks forward. His squares side breaks into floating cubes, his circles side forms new round pieces, and both eyes sit level for once.","The shoreline of the lookout moon. X-ray has his hooked claw in the water and his tread cart on shore, energy flowing steady between his two blades.","A dark corner of her garden near the tear in space-time. Whiskey sits on a black stone stump, hat brim low. Loose thorny vines circle two small bots' ankles. Her Reverse Bot shadow looms huge on the wall.","A stormy night over headquarters. Hotel IS the tower. Lightning strikes his roof, bulbs burst, drones fly out of his windows, and he shrinks to ride it out.","A frozen lake under the northern lights. Quebec kneels at the ice, pouring from two cups: onto the ice and onto the snowy shore where flowers push through.","A path between two towers under the moon. Oscar holds his crystal ball up so it mirrors the moon. Reverse Bot shapes ripple in the water below.","A sunflower garden at noon. Victor flies low through giant sunflowers, fierce face, gentle smile, a small bot riding on his back with arms up.","A packed bot-ball stadium. Yankee raises his bat like a trumpet. Below him, powered-down bots rise and come back online.","Planet Vector below her. Golf floats inside a ring of circuitry, purple mohawk flowing, a bot in each corner."],
+swaps:["Sun = Planet Binary as one light. Bundle on a stick = trailing space debris. Dog = Alpha's welcoming hand. White rose = a tiny sprout in the crater.","Infinity sign = holographic brows forming a loop. Cup, wand, sword and pentacle on the bench.","Pillars B and J = two antenna towers. Moon at her feet = a blue shoulder orb. Scroll = Zero's static decoded as binary.","Wheat field = lotus flowers. Venus symbol = forehead diamond. Crown of stars = her gem crown. The river stays.","Ram heads = chevron plates. Orb and scepter = crew list and comms mic. Stone throne = command chair.","Two students = the twins Alpha and Beta. Crossed keys = two crossed old wrenches. Triple crown = his dome cap. Pillars = two old server towers.","Angel = a heart-shaped sun with a heartbeat line. Two trees = one heart tree and one sword-shaped tree.","Two sphinxes = two engines. Starry canopy = cockpit glass. City behind = headquarters.","Lion = the fire, held back calmly. Infinity sign stitched on his beanie. Flower garland = his green tree emblem.","Lantern = crystal ball. Star in the lantern = the glow in the ball. Staff = a simple walking staff.","Four corner creatures = four bots, one per suit. Letters on the wheel = binary 0 and 1.","Sword = a beam of light from one orb hand. Scales = her two orb hands held level. Ruler antenna = the measure of fairness.","Halo = a lightning ring around her head. T-shaped tree = her tripod.","White banner = a flag with Kilo's triangle emblem. Sun between towers stays. Rose = half square, half circle.","Two cups = two axe blades passing energy. One foot in water, one on land = claw and cart. Path to the sun = Planet Vector rising.","Horns = the curled hat brim in silhouette. Chains = loose thorny vines. Torch = a lantern held low.","Tower = Hotel's own body. Crown knocked off = his rooftop sign. Falling figures = his drones flying out. Lightning stays.","Two jugs = two thermos cups. Ibis bird = a little bird on her hockey stick.","Dog and wolf = two figures howling. Crayfish = a small Reverse Bot climbing out of the water.","Child on a horse = Delta riding Victor. Sunflowers stay. The sun keeps its friendly face.","Trumpet = bat. Flag with a cross = stitched baseball pennant. Rising figures = bots rebooting.","Laurel wreath = circuit ring. Four creatures = four bots, one per suit. Two wands = her telescoping arms."],
+rbot:["Reverse Zero freezes at the edge, convinced zero means off.","Reverse Beta: ideas with no follow-through, all sparkle.","Reverse Echo relays everyone's words and buries her own.","Reverse India leads by force alone and forgets to protect.","Reverse Alpha says yes to everything and overloads. Sparks, warning lights.","Reverse Papa: rusted stiff, \"my way only.\"","Reverse Juliet: her mirror self whispering doubts, from the hall of mirrors.","Reverse Foxtrot is crushed by the pressure. Engine stalls.","Reverse November: resentful, \"nobody notices my work.\"","Reverse Oscar: cut off, lost in the past.","Reverse Lima hides away so luck never comes.","Reverse Zulu stays silent when she should speak.","Reverse Sierra: thrill-seeking with no point.","Reverse Kilo: Key and Low fighting, one eye stuck high.","Reverse X-ray: scans overload, reports pour out unfiltered.","Reverse Whiskey's shadow grows. But flip the card and the vines fall away: freedom.","Reverse Hotel holds the walls together and refuses to change.","Reverse Quebec: her kindness gets taken for granted.","The Moon already shows the Reverse Bots in its water. Reversed, the fog starts to lift.","Reverse Victor is actually mean.","Reverse Yankee: harsh self-judgment, the enforcer turned inward.","Reverse Golf is obsessed with how it looks and never finishes."]
+};
+
+const C=[
+["The Fool","Zero","new start · leap of faith · curiosity","A fresh start. You don't have all the answers yet, and that's the point. Step forward curious.","Freezing at the edge, or leaping without looking.","A young traveler steps toward a cliff edge, face to the sky, a small dog at his heels, a white rose in one hand and a bundle on a stick. The sun shines behind him.","Try the new thing. Being a beginner is a superpower.","Check the ground first. Then jump.","What would you try if you weren't afraid of being new at it?",1],
+["The Magician","Beta","skill · creativity · making it happen","You already have the tools on your table. Use them together and make something real.","All sparkle, no follow-through. Or tricks instead of honest work.","A figure raises a wand to the sky and points the other hand at the ground: as above, so below. An infinity sign floats over his head. A cup, wand, sword and coin sit on the table.","Pick one idea and build the first piece today.","Finish one thing before you start three more.","Which of your tools are you not using yet?",0],
+["The High Priestess","Echo","intuition · hidden knowledge · listening","Get quiet. You know more than you are saying. The answer is in what you notice.","Ignoring your gut, or keeping your own voice buried.","A calm priestess sits between a black pillar marked B and a white pillar marked J, a crescent moon at her feet and a half-hidden scroll in her lap.","Listen first. Write down what your gut already says.","Say what you feel, not only what others need you to pass along.","What do you already know that you haven't said out loud?",0],
+["The Empress","India","nurturing · abundance · protective strength","Growth comes from care. Feed what you want to grow, and protect the small ones near you.","Leading by force alone, or caring for everyone but yourself.","A crowned woman rests on cushions in a ripe wheat field, a river beside her, a heart-shaped shield with the Venus sign at her side and twelve stars in her crown.","Help something grow: a friendship, a plant, a project.","Strength works best when it protects.","Who or what needs a little more care from you right now?",1],
+["The Emperor","Alpha","leadership · structure · order","Make a plan and build the frame. A good leader sets things up so the crew can do great work.","Saying yes to everything until the system overloads. Or being too rigid.","A bearded ruler sits on a stone throne carved with ram heads, holding a scepter and an orb, armor under his red robe, bare mountains behind him.","Write the plan down. Give each job to the right bot.","You don't have to carry every job. Saying no is a leader move too.","Where would a simple plan or routine make things easier?",1],
+["The Hierophant","Papa","tradition · teaching · wisdom passed down","Learn from those who came before. Old, simple ways often still work. Slow and steady.","\"My way only.\" Rules followed so hard they stop making sense.","A teacher in a triple crown sits between two gray pillars, one hand raised in blessing. Two crossed keys lie at his feet and two students kneel before him.","Ask someone with experience. Then really listen.","Respect tradition, but stay open to new ways.","Who is a teacher you could learn from right now?",1],
+["The Lovers","Romeo & Juliet","love · choice · values","A choice about what matters most to you. Pick the path that fits who you really are.","Choosing to please someone instead of following your values. Doubts louder than you.","An angel shines over two figures in a garden. Behind one is a tree of fruit with a snake, behind the other a tree of flames. A mountain rises between them.","Make the choice that matches your values, even if it's harder.","Don't let the mirror's doubts make the choice for you.","What matters most to you in this choice?",1],
+["The Chariot","Foxtrot","willpower · drive · control","Push forward with focus. You can steer forces pulling different ways if you hold steady.","Crushed by pressure. Engines pulling different ways, going nowhere.","A warrior stands in a chariot under a starry canopy. Two sphinxes, one black and one white, sit in front pulling different ways. There are no reins. He steers with will.","Set one clear goal and steer toward it every day.","Pressure is fuel, not a judge. Breathe before you stall.","What two things are pulling you different ways?",1],
+["Strength","November","inner strength · courage · gentle power","Real strength is calm. Patience and steady effort beat roaring every time.","Feeling unseen, resentful, or doubting your own strength.","A woman gently closes a lion's jaws with her bare hands, calm and unafraid, an infinity sign over her head and a garland of flowers around her waist.","Do the steady work. Be gentle with yourself and others.","Your quiet work matters even when nobody claps.","Where could patience work better than force?",1],
+["The Hermit","Oscar","reflection · solitude · inner guidance","Step back and look inward. Some answers only show up when it's quiet.","Hiding away too long. Lost in the past.","An old man in a gray cloak stands alone on a snowy peak, holding up a lantern with a six-pointed star inside, leaning on a tall staff.","Take some quiet time to think, then come back and share the light.","Looking back is a visit, not a place to live.","What would you figure out with an hour of quiet?",1],
+["Wheel of Fortune","Lima","luck · cycles · turning points","Things are turning. Luck shows up for those who come out to meet it.","Hiding so luck never finds you. Or blaming bad luck for everything.","A great wheel marked with letters turns in the clouds. A sphinx sits on top, a snake slides down one side, and a jackal-headed figure rises on the other. Four winged creatures read books in the corners.","Show up. Luck needs you there when the wheel turns.","Some things you can't control. Focus on what you can.","What's changing around you that you could ride instead of fight?",0],
+["Justice","Zulu","truth · fairness · cause and effect","Be honest and fair. A few true words can balance the whole scale.","Staying silent when you should speak. Or not owning a mistake.","A crowned judge sits between two pillars, a raised sword in one hand and balanced scales in the other.","Tell the truth, even the small parts. Fix what you can.","Fair isn't always equal. Speak up when something is off.","What would be the fairest thing to do here?",0],
+["The Hanged Man","Sierra","new perspective · pause · letting go","Stop pushing. Flip your point of view and you'll see what you missed.","Stalling for no reason, or taking risks just for the thrill.","A man hangs upside down by one foot from a T-shaped tree, calm, hands behind his back, a glowing halo around his head.","Look at the problem from someone else's side.","A pause should have a purpose.","How would this look from upside down?",0],
+["Death","Kilo","transformation · endings · change","Something is ending so something new can begin. This card is about change, not dying.","Holding on to something that's already over. Fighting yourself about a change.","A skeleton knight in black armor rides a white horse, carrying a black flag with a white rose. A sun rises between two towers in the distance.","Let the old shape go. Make room for the new one.","Change is easier when both halves of you agree.","What are you ready to leave behind?",1],
+["Temperance","X-ray","balance · patience · blending","Mix things in the right amounts. Steady and calm, not all or nothing.","Overload. Too much, too fast, everything at once.","An angel stands with one foot in a pool and one on land, pouring water between two cups. A path leads to a glowing crown on the horizon.","Find the middle. Balance work, play and rest.","Filter before you report. Not every thought needs full volume.","Where do you need a little less of one thing and more of another?",1],
+["The Devil","Whiskey","temptation · habits · feeling stuck","Something is holding you, maybe a habit or a fear. Look closer: the chains are looser than they look.","Breaking free. The vines fall away.","A horned figure sits on a dark block. Two small figures stand chained to it, but the chains hang loose enough to lift off.","Name what's holding you. Then step out.","Your shadow looks bigger than you are.","What's holding you back that you could actually walk away from?",1],
+["The Tower","Hotel","sudden upheaval · shake-up · truth revealed","Something shakes things up fast. It's scary, but it clears out what wasn't built right.","Holding the walls together so hard that nothing can change.","Lightning strikes a tall tower on a rocky peak. Its crown blows off, flames burst from the windows, and two figures fall.","When things shake, look for the truth that came out.","Rebuild on stronger ground.","What would you rebuild stronger if you could?",1],
+["The Star","Quebec","hope · kindness · renewal","After the storm comes calm. Hope is back. Be kind and let things heal.","Feeling hopeless, or your kindness being taken for granted.","A figure kneels by a pool under one large star and seven small ones, pouring water from two jugs, one into the pool and one onto the land. A bird sits in a tree.","Share something kind. Trust that things are getting better.","Kindness includes being kind to yourself.","What gives you hope right now?",0],
+["The Moon","Oscar","illusion · fear of the unknown · imagination","Not everything is what it seems. Go slowly, trust your gut, and don't let shadows trick you.","The fog is lifting. A fear you've been feeding starts to shrink.","A moon with a face glows between two towers. A dog and a wolf howl at it, and a crayfish crawls out of a pool onto a winding path.","Ask questions before you believe the scary version.","Some shadows are just reflections.","What fear might be smaller than it looks?",1],
+["The Sun","Victor","joy · success · warmth","A bright yes. Joy, success, and a reason to celebrate.","Joy hiding behind a cloud, or acting tough when you could be kind.","A smiling sun shines over a wall of sunflowers. A child rides a white horse, arms open wide, carrying a red banner.","Celebrate the win. Share the warmth.","Look fierce if you want. Stay kind.","What's going right that you should celebrate?",1],
+["Judgement","Yankee","awakening · a calling · honest reckoning","Wake up to what you're meant to do. Look back honestly, learn, and rise.","Judging yourself too harshly. The enforcer turned inward.","An angel blows a trumpet hung with a cross flag. Below, people rise from their coffins with arms open, answering the call.","Review what happened, learn, then get up and go.","Be a coach to yourself, not a critic.","What is calling you to step up?",1],
+["The World","Golf","completion · wholeness · journey finished","You did it. A cycle is complete. Celebrate, then get ready for the next adventure.","Almost done but stuck polishing. Or never finishing.","A dancer floats inside an oval laurel wreath holding two wands. A man, an eagle, a lion and a bull watch from the four corners.","Finish it. Then celebrate the whole journey.","Done is better than perfect.","What are you about to finish?",1]
+].map((a,n)=>({n,r:ROMAN[n],name:a[0],bot:a[1],keys:a[2],up:a[3],rv:a[4],rws:a[5],doo:a[6],watch:a[7],ask:a[8],set:a[9],bg:BGS[n],scene:SHEET.scene[n],swaps:SHEET.swaps[n],rbot:SHEET.rbot[n]}));
+
+const ROWS=[{t:'The traveler',s:'Card 0',c:[0]},{t:'Learning the world',s:'I to VII',c:[1,2,3,4,5,6,7]},{t:'The inner work',s:'VIII to XIV',c:[8,9,10,11,12,13,14]},{t:'The big forces',s:'XV to XXI',c:[15,16,17,18,19,20,21]}];
+const rowOf=n=>n===0?0:n<=7?1:n<=14?2:3;
+
+function face(c,rev){const long=c.name.length>14;return `<svg viewBox="0 0 120 200" class="cf" role="img" aria-label="${esc(c.name)}${rev?' reversed':''}"><g${rev?' filter="url(#revf)" transform="rotate(180 60 100)"':''}><rect x="1" y="1" width="118" height="198" rx="7" fill="${W}" stroke="${K}" stroke-width="2"/><text x="60" y="20" text-anchor="middle" class="rn">${c.r}</text><svg x="10" y="27" width="100" height="132" viewBox="0 0 100 132"><rect width="100" height="132" fill="${c.bg}"/>${GL[c.n]}</svg><rect x="10" y="27" width="100" height="132" fill="none" stroke="${K}" stroke-width="1.6"/><rect x="10" y="165" width="100" height="27" fill="${W}" stroke="${K}" stroke-width="1.4"/><text x="60" y="179" text-anchor="middle" class="nm"${long?' textLength="94" lengthAdjust="spacingAndGlyphs"':''}>${esc(c.name.toUpperCase())}</text><text x="60" y="188.5" text-anchor="middle" class="bt">${esc(c.bot)}</text></g></svg>`}
+const diam=Array.from({length:12},(_,i)=>`<path d="M${-60+i*20} 8L${40+i*20} 192M${180-i*20} 8L${80-i*20} 192" />`).join('');
+const BACK=`<svg viewBox="0 0 120 200" aria-hidden="true"><defs><clipPath id="bk"><rect x="8" y="8" width="104" height="184" rx="4"/></clipPath></defs><rect x="1" y="1" width="118" height="198" rx="7" fill="#5a1428" stroke="${G}" stroke-width="2"/><g clip-path="url(#bk)" stroke="${G}" stroke-width=".8" opacity=".35">${diam}</g><rect x="8" y="8" width="104" height="184" rx="4" fill="none" stroke="${G}" stroke-width="1.2"/><circle cx="60" cy="100" r="30" fill="#5a1428" stroke="${G}" stroke-width="1.5"/><circle cx="60" cy="100" r="20" fill="#cfe6ee" stroke="${G}" stroke-width="2"/><path d="M50 94q6-8 16-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="105" r="5" fill="#b9a6e0" opacity=".7"/><path d="M60 58l3 8h-6zM60 142l3-8h-6z" fill="${G}"/></svg>`;
+
+/* ----- reading engine ----- */
+const TOPICS={school:['School',[1,4,5,7,11,14,20,21]],friends:['Friends',[2,6,8,11,17,19]],family:['Family',[2,3,4,5,14,17]],project:['A project',[0,1,4,7,12,16,21]],change:['A big change',[0,6,10,12,13,16,20]],curious:['Just curious',[2,9,10,17,18]]};
+const FEELS={excited:['Excited',[0,1,7,19],.15],worried:['Worried',[2,8,17,18],.35],stuck:['Stuck',[7,12,13,15],.4],curious:['Curious',[0,2,9,10],.2],proud:['Proud',[4,7,19,21],.15]};
+const SPREADS={one:['One card','a quick glimpse',[['glimpse','The heart of it',"Here's the heart of it."]]],
+three:['Three cards','past, present, path',[['past','Past',"Past. This is my favorite part. My ball sees the past clearly."],['present','Present',"Present. This is where you stand right now."],['path','Path',"Path. Not a fixed future. It's where things are heading if you keep going this way."]]],
+crew:['Crew spread','five cards',[['mission','The mission',"The mission. What this is really about."],['lead','Lean on',"What to lean on."],['obstacle','In the way',"What's in the way."],['crew','Your crew',"Who or what helps you."],['next','Next step',"Your next step."]]]};
+const WORDS=[[/test|quiz|grade|exam|homework|class|teacher|school/i,[11,20,1,5],'school words'],[/friend|crush|team|lonely|like me/i,[6,17,19],'friend words'],[/mom|dad|family|sister|brother|home|grand/i,[3,4,5],'family words'],[/move|moving|new|start|first|begin/i,[0,13,10],'new-start words'],[/game|build|code|make|art|draw|project|create/i,[1,7,21],'maker words'],[/scared|afraid|nervous|fear|worry/i,[18,8,17],'worry words'],[/win|tryout|compet|sport|race|match/i,[7,19,20],'winning words'],[/stuck|habit|phone|can'?t stop|screen/i,[15,12],'stuck words'],[/choose|choice|decide|should i/i,[6,11],'choice words']];
+
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const $=s=>document.querySelector(s);
+const chipRow=(el,name,obj,def,sub)=>{el.innerHTML=Object.entries(obj).map(([k,v])=>`<input type="radio" name="${name}" id="${name}-${k}" value="${k}"${k===def?' checked':''}><label for="${name}-${k}">${v[0]}${sub&&v[1]?`<small>${v[1]}</small>`:''}</label>`).join('')};
+chipRow($('#topics'),'topic',TOPICS,'curious');
+chipRow($('#feels'),'feel',FEELS,'curious');
+chipRow($('#spreads'),'spread',SPREADS,'three',true);
+
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const store={get(){try{return JSON.parse(localStorage.getItem('oscar-tarot')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('oscar-tarot',JSON.stringify(o))}catch(e){}}};
+{const s=store.get();if(s.nm)$('#nm').value=s.nm;for(const k of ['topic','feel','spread']){if(s[k]){const r=document.getElementById(`${k}-${s[k]}`);if(r)r.checked=true}}if(s.rev===false)$('#rev').checked=false}
+
+let run=null;
+const say=t=>{$('#say').textContent=t};
+
+function shuffle(){
+  const nm=$('#nm').value.trim(),q=$('#q').value.trim(),topic=val('topic'),feel=val('feel'),spread=val('spread'),allowRev=$('#rev').checked;
+  store.set({nm,topic,feel,spread,rev:allowRev});
+  const day=new Date().toLocaleDateString('en-CA');
+  const text=[nm,q,topic,feel,spread,day].join('|').toLowerCase();
+  const seed=cyrb53(text)%4294967296;
+  const rng=mulberry(seed);
+  const why=C.map(()=>[]);
+  const w=C.map(()=>1);
+  TOPICS[topic][1].forEach(i=>{w[i]+=1.6;why[i].push(TOPICS[topic][0].toLowerCase())});
+  FEELS[feel][1].forEach(i=>{w[i]+=1;why[i].push('feeling '+FEELS[feel][0].toLowerCase())});
+  WORDS.forEach(([re,ids,lab])=>{if(re.test(q))ids.forEach(i=>{w[i]+=1.3;why[i].push(lab)})});
+  const keyed=C.map((c,i)=>({i,k:Math.pow(rng(),1/w[i])})).sort((a,b)=>b.k-a.k).slice(0,9).map(o=>o.i);
+  for(let i=keyed.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[keyed[i],keyed[j]]=[keyed[j],keyed[i]]}
+  const revP=allowRev?FEELS[feel][2]:0;
+  run={nm,q,topic,feel,spread,seed,text,w,why,fan:keyed,revP,picks:[],deal:[],flipped:0};
+  renderFan();renderHow();
+  const n=SPREADS[spread][2].length;
+  say(`${nm?nm+', ':''}I've shuffled with your words. Nine cards have drifted toward you. Pick ${n===1?'one':n===3?'three':'five'}. Don't think too hard. Go with your gut.`);
+  $('#stage').scrollIntoView({block:'start'});
+}
+
+function renderFan(){
+  const n=SPREADS[run.spread][2].length;
+  $('#stage').innerHTML=`<div class="fan" id="fan">${run.fan.map((ci,k)=>{const rot=(k-4)*6,dy=Math.abs(k-4)*4;return `<button type="button" data-k="${k}" style="transform:translateY(${dy}px) rotate(${rot}deg)" aria-label="Face-down card ${k+1}">${BACK}<span class="no"></span></button>`}).join('')}</div><p class="hint" id="hint">Pick ${n} card${n>1?'s':''} from the fan.</p>`;
+  $('#fan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||run.deal.length)return;const k=+b.dataset.k;const at=run.picks.indexOf(k);if(at>-1)run.picks.splice(at,1);else if(run.picks.length<n)run.picks.push(k);[...$('#fan').children].forEach(el=>{const kk=+el.dataset.k,p=run.picks.indexOf(kk),rot=(kk-4)*6,dy=Math.abs(kk-4)*4;el.classList.toggle('pk',p>-1);el.querySelector('.no').textContent=p>-1?p+1:'';el.style.transform=`translateY(${p>-1?dy-22:dy}px) rotate(${rot}deg)`});$('#hint').textContent=run.picks.length<n?`${run.picks.length} of ${n} picked. Tap a card again to put it back.`:'Dealing...';if(run.picks.length===n)setTimeout(deal,450)});
+}
+
+function deal(){
+  const pos=SPREADS[run.spread][2];
+  run.deal=run.picks.map((k,i)=>{const ci=run.fan[k];const r=mulberry((run.seed^Math.imul(k+1,2654435761)^Math.imul(i+7,40503))>>>0)();return{ci,rev:r<run.revP,pos:pos[i]}});
+  const cls=run.spread==='one'?'s1':run.spread==='three'?'s3':'s5';
+  $('#stage').innerHTML=`<div class="spread ${cls}" id="spread">${run.deal.map((d,i)=>`<div class="pos" style="${cls==='s5'?`grid-area:${d.pos[0]}`:''}"><button type="button" class="slot" data-i="${i}" aria-label="${d.pos[1]}: face down. Tap to turn over"><div class="flip"><div class="side">${BACK}</div><div class="side fr">${face(C[d.ci],d.rev)}</div></div></button><p>${d.pos[1]}</p></div>`).join('')}</div><div class="tools"><button class="btn ghost" type="button" id="all">Turn them all over</button></div><div id="log"></div>`;
+  $('#spread').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)flip(+b.dataset.i)});
+  $('#all').addEventListener('click',()=>run.deal.forEach((d,i)=>flip(i)));
+  say('Now turn them over, one at a time. I will tell you what I see, and what each card means.');
+}
+
+function reading(d){
+  const c=C[d.ci],tl=TOPICS[run.topic][0].toLowerCase();
+  let s=d.pos[2]+' ';
+  if(c.n===9||c.n===18)s+="Ha. That's me. ";
+  s+=d.rev?`${c.name}, upside down. That's ${c.bot}'s Reverse Bot talking. ${c.rv}`:`${c.name}. ${c.bot} is here. ${c.up}`;
+  if(d.pos[0]==='obstacle'&&!d.rev)s+=' In this spot, even a good card can mean too much of it.';
+  const tip=(run.topic==='curious'?'My advice: ':`With ${tl} on your mind: `)+(d.rev?c.watch:c.doo);
+  return{s,tip};
+}
+
+function flip(i){
+  const slot=document.querySelector(`.slot[data-i="${i}"]`);if(!slot||slot.classList.contains('on'))return;
+  slot.classList.add('on');const d=run.deal[i],c=C[d.ci];
+  slot.setAttribute('aria-label',`${d.pos[1]}: ${c.name}${d.rev?' reversed':''}`);
+  const {s,tip}=reading(d);
+  say(s);
+  const art=document.createElement('article');art.className='entry';
+  art.innerHTML=`<div class="mini">${face(c,d.rev)}</div><div><div class="pl">${esc(d.pos[1])}</div><h3>${esc(c.name)}${d.rev?' (reversed)':''}</h3><p class="kw">${c.r} · ${esc(c.keys)}</p><p class="say">${esc(s)}</p><p class="say"><b>${esc(tip)}</b></p><details><summary>Learn this card</summary>${facts(c,d.rev)}</details></div>`;
+  $('#log').appendChild(art);
+  run.flipped++;
+  if(run.flipped===run.deal.length)setTimeout(summary,600);
+}
+
+function facts(c,rev){return `<dl class="facts"><dt>Classic picture</dt><dd>${esc(c.rws)}</dd><dt>LivingBots card</dt><dd>${esc(c.scene)}</dd><dt>Symbol swaps</dt><dd>${esc(c.swaps)}</dd><dt>Upright</dt><dd>${esc(c.up)}</dd><dt>Reversed</dt><dd>${esc(c.rv)} ${esc(c.rbot)}</dd><dt>On the journey</dt><dd>${ROWS[rowOf(c.n)].t} (${ROWS[rowOf(c.n)].s})</dd><dt>Ask yourself</dt><dd>${esc(c.ask)}</dd></dl>`}
+
+function summary(){
+  const ds=run.deal,cards=ds.map(d=>d.ci),revs=ds.filter(d=>d.rev).length,n=ds.length;
+  const rc=[0,0,0,0];cards.forEach(i=>rc[rowOf(i)]++);
+  const lines=[];
+  if(n>1){
+    const top=[1,2,3].sort((a,b)=>rc[b]-rc[a])[0];
+    if(rc[top]>=2)lines.push(top===1?'Most of your cards come from the first row: learning the world. This is about building skills and finding your crew.':top===2?'Most of your cards come from the middle row: the inner work. This one is about what happens inside you, more than around you.':'Most of your cards come from the last row: the big forces. Something large is moving. Hold steady.');
+    else lines.push('Your cards come from all over the journey. A little of everything is going on.');
+  }
+  if(cards.includes(0))lines.push("Zero showed up. You're at the start of something, and that's a good place to be.");
+  if(cards.includes(0)&&cards.includes(21))lines.push('The first card and the last card together. A full circle.');
+  if(cards.includes(13)||cards.includes(16))lines.push('There is change energy here. Change feels shaky, but it makes room.');
+  if(revs===0)lines.push('No Reverse Bots today. The road is clear.');
+  else if(revs*2>=n)lines.push(`${revs} of your cards came up reversed. The Reverse Bots are loud right now. Remember: they only speak your doubts. They don't get the final word.`);
+  else lines.push(`One Reverse Bot slipped in${revs>1?' more than once':''}. Notice the doubt, then keep going.`);
+  const qs=cards.map(i=>`<li>${esc(C[i].ask)}</li>`).join('');
+  const el=document.createElement('div');el.className='sum';
+  el.innerHTML=`<h3>Oscar's last word${run.nm?', for '+esc(run.nm):''}</h3>${run.q?`<p><i>You asked: "${esc(run.q)}"</i></p>`:''}<p>${lines.map(esc).join(' ')}</p><p>Before you go, think about these:</p><ul>${qs}</ul><p>The ball shows the past. The future is yours to build.</p><p class="seed">Seed ${run.seed}. Ask the same thing tomorrow and the deck will shuffle differently.</p><div class="tools"><button class="btn" type="button" id="again">Ask again</button><button class="btn ghost" type="button" id="copy">Copy my reading</button></div>`;
+  $('#log').appendChild(el);
+  say('That is the whole reading. Remember, the cards are a mirror, not a map. What you do next is up to you.');
+  $('#again').addEventListener('click',()=>{$('#read').scrollIntoView();$('#q').focus()});
+  $('#copy').addEventListener('click',async e=>{const t=[`Oscar's reading${run.q?` for: ${run.q}`:''}`,...ds.map(d=>{const r=reading(d);return `${d.pos[1]}: ${C[d.ci].name}${d.rev?' (reversed)':''}. ${r.s} ${r.tip}`}),lines.join(' ')].join('\n\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked here'}});
+}
+
+function renderHow(){
+  $('#hSeed').textContent=run.seed;
+  $('#hRev').textContent=run.revP?`${Math.round(run.revP*100)}% per card (from feeling ${FEELS[run.feel][0].toLowerCase()})`:'0%. Reverse Bots are switched off';
+  const max=Math.max(...run.fan.map(i=>run.w[i]));
+  $('#hW').innerHTML=run.fan.slice().sort((a,b)=>run.w[b]-run.w[a]).map(i=>`<div class="wbar"><span>${esc(C[i].name)}</span><span><i style="width:${(run.w[i]/max*100).toFixed(0)}%"></i></span><span>${run.w[i].toFixed(1)}</span></div>`).join('')+`<p style="font-size:14.5px;margin:10px 0 0;color:var(--soft)">${run.fan.filter(i=>run.why[i].length).map(i=>`${esc(C[i].name)}: ${esc([...new Set(run.why[i])].join(', '))}`).join('. ')||'No card got extra weight. This fan is pure chance.'}</p>`;
+}
+
+$('#ask').addEventListener('submit',e=>{e.preventDefault();shuffle()});
+
+/* ----- learn + codex ----- */
+$('#journey').innerHTML=ROWS.map(r=>`<div class="jrow"><h4>${r.t}<span>${r.s}</span></h4><div class="jcards">${r.c.map(i=>`<button class="mc" type="button" data-c="${i}" aria-label="${esc(C[i].name)}">${face(C[i])}</button>`).join('')}</div></div>`).join('');
+function renderCx(f){const t=(f||'').toLowerCase();$('#cx').innerHTML=C.filter(c=>!t||(c.name+' '+c.bot+' '+c.keys+' '+c.r).toLowerCase().includes(t)).map(c=>`<button class="mc" type="button" data-c="${c.n}">${face(c)}<small>${esc(c.bot)}</small></button>`).join('')||'<p>No card matches that. Try a bot name or an idea like "change".</p>'}
+function detail(n,scroll){const c=C[n];$('#detail').innerHTML=`<div class="big">${face(c)}</div><div><h3 style="font-size:30px">${c.r}. ${esc(c.name)}<span class="badge">${c.set?'Cast':'Suggested cast'}</span></h3><p class="kw" style="color:var(--soft)">${esc(c.bot)} · ${esc(c.keys)}</p><p><b>Upright:</b> ${esc(c.up)}</p><p><b>Reversed:</b> ${esc(c.rv)}</p><dl class="facts"><dt>Classic picture</dt><dd>${esc(c.rws)}</dd><dt>LivingBots card</dt><dd>${esc(c.scene)}</dd><dt>Symbol swaps</dt><dd>${esc(c.swaps)}</dd><dt>Try this</dt><dd>${esc(c.doo)}</dd><dt>Watch for</dt><dd>${esc(c.watch)}</dd><dt>Ask yourself</dt><dd>${esc(c.ask)}</dd><dt>On the journey</dt><dd>${ROWS[rowOf(n)].t} (${ROWS[rowOf(n)].s})</dd></dl><div class="rb">${face(c,true)}${esc(c.rbot)}</div></div>`;if(scroll)$('#detail').scrollIntoView({block:'nearest'})}
+renderCx();detail(0);
+$('#find').addEventListener('input',e=>renderCx(e.target.value));
+document.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;const n=+b.dataset.c;detail(n,true);if(b.closest('#journey'))$('#cards').scrollIntoView()});
+}
+</script>
+</body>
+</html>
