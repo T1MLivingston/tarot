@@ -7,10 +7,65 @@
 <link rel="icon" href="art/oscar/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="art/oscar/favicon-32.png">
 <link rel="apple-touch-icon" href="art/oscar/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* Fonts are served from fonts/ (SIL Open Font License) so no visitor data goes to a font service. */
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/alegreya-sans-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/alegreya-sans-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/alegreya-sans-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/alegreya-sans-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/im-fell-english-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/im-fell-english-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IM Fell English SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/im-fell-english-sc-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* VOICE: a wise, warm Zen knight teaching a kid to read cards. Honest, never spooky.
    IDEA: a velvet reading table where a hand-printed deck is laid out, card by card.
    PICTURE: Oscar holding his crystal ball over the spread; the cards themselves.
@@ -38,6 +93,15 @@ nav.top a:hover,nav.top a:focus-visible{opacity:1;color:var(--gold2)}
 /* table */
 .table{background:radial-gradient(ellipse at 30% 20%,#6a1d36 0,var(--wine) 45%,var(--wine2) 100%);color:#f6ead2}
 .table .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+/* Wide screens while asking: Oscar left, form middle, deck preview right. Reading mode drops the preview so the cards get the room. */
+.deckprev{display:none}
+@media(min-width:1200px){#read .wrap{max-width:1400px}#read:not(.reading) .wrap{grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,230px);gap:40px}#read:not(.reading) .deckprev{display:block;position:sticky;top:96px;text-align:center}}
+.dpstack{position:relative;width:min(200px,100%);margin:40px auto 0;aspect-ratio:3/5}
+.dpstack svg{position:relative;z-index:1;width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px #0008);transform:rotate(3deg);transition:transform .35s}
+.dpstack:before,.dpstack:after{content:"";position:absolute;z-index:0;inset:0;border-radius:6%;background:#1a060d;border:1.5px solid #c99a3a88}
+.dpstack:before{transform:rotate(-6deg) translate(-8px,4px)}.dpstack:after{transform:rotate(-2deg) translate(-3px,2px)}
+.deckprev:hover .dpstack svg{transform:rotate(0) translateY(-6px)}
+.dpname{margin:18px 0 0;font:20px 'IM Fell English',serif;color:var(--gold2)}.dpname small{display:block;font:14px 'Alegreya Sans',sans-serif;color:#e2cfa9;letter-spacing:.04em}
 .lede{font-size:19px;max-width:34em;color:#f0dfc0;margin-bottom:14px}
 #read.band{padding-top:clamp(20px,3vw,40px)}
 .ask{gap:14px!important}
@@ -117,7 +181,7 @@ form.ask{display:grid;gap:16px}
 .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .side svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 6px #0007)}
 .fr{transform:rotateY(180deg)}
-.slot.on{cursor:default}
+.slot.on{cursor:zoom-in}
 
 /* reading log */
 #log{display:grid;gap:16px;margin-top:22px}
@@ -169,18 +233,27 @@ th{font:15px 'IM Fell English SC',serif}
 .cx{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 .cx .mc small{display:block;text-align:center;font-size:13px;color:var(--soft);margin-top:4px}
 .badge{font-size:12px;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-family:'Alegreya Sans'}
-#detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+#detail{margin-top:0;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 #detail .big svg{width:100%;height:auto;display:block}
 #detail dl.facts dt{color:var(--red)}
 #detail .rb{margin-top:12px;font-size:14px;color:var(--soft)}
 #detail .rb svg{width:70px;height:auto;vertical-align:middle;margin-right:10px}
+.cardbox{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:16px;background:transparent;color:inherit;overflow:auto}
+.cardbox::backdrop{background:#14050bcc}
+.cardbox #detail{padding-top:56px}
+.cardbox .x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.cardbox .x:hover{background:var(--gold);color:#231a1c}
 /* how */
 .how ol{padding-left:1.3em;display:grid;gap:14px;margin:0}
 .how code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
 .wbar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px;margin:5px 0}
 .wbar i{display:block;height:12px;border-radius:6px;background:var(--gold)}
 .wbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer{font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,3vw,40px)}
+.foot h3{font-size:20px;color:var(--ink)}.foot p{margin:0 0 10px}.foot .small{font-size:13.5px}
+.foot a{color:inherit}.foot .copy{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+.linkbtn{background:none;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;padding:8px 14px;min-height:44px;cursor:pointer}.linkbtn:hover{border-color:var(--gold)}
 @media(max-width:860px){.table .wrap{grid-template-columns:minmax(0,1fr)}.oscar{position:static;display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:12px;align-items:center;text-align:left}.ostage{order:-1}.bubble:after{left:-10px;top:24px;bottom:auto;border:10px solid transparent;border-right-color:#fbf4e2;border-left:0;transform:none}}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:62px minmax(0,1fr);padding:14px}#detail{grid-template-columns:minmax(0,1fr)}#detail .big{max-width:200px}.jrow{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dd{margin-bottom:6px}.s5 .pos{--cw:30%}.fan button{width:16.5%;margin-inline:-3.5%}.fan{padding-top:36px}.lede{font-size:17px}.rq{font-size:19px}.decks label{width:64px}.recap{padding:10px 12px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px}nav.top b{flex:none;font-size:17px}nav.top a{flex:none;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.oglow{animation:none}.oseen{transition:none}.flip,.mc svg,.fan button{transition:none}html{scroll-behavior:auto}}
@@ -188,7 +261,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="revf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.3 -.59 -.11 0 1 -.3 -.59 -.11 0 1 -.3 -.59 -.11 0 1 0 0 0 1 0"/></filter></svg>
-<nav class="top"><div class="wrap"><b>Oscar's Reading Room</b><a href="#read">Get a reading</a><a href="#learn">Learn tarot</a><a href="#cards">The 22 cards</a><a href="#how">How Oscar shuffles</a></div></nav>
+<nav class="top"><div class="wrap"><b>Oscar's Reading Room</b><a href="#read">Get a reading</a><a href="#learn">Learn tarot</a><a href="#cards">The 22 cards</a><a href="#how">How Oscar shuffles</a><a href="#about">About</a></div></nav>
 
 <section class="band table" id="read"><div class="wrap">
   <aside class="oscar">
@@ -204,7 +277,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
       <h1>Let Oscar read your cards</h1>
       <p class="lede">Ask a question. Pick your cards. Oscar teaches you what each one means. Same question, same day, same cards.</p>
       <form class="ask" id="ask" autocomplete="off">
-        <div><label class="t" for="q">Your question</label><textarea id="q" maxlength="240" placeholder="What should I focus on for my science project?"></textarea></div>
+        <div><label class="t" for="q">Your question</label><textarea id="q" maxlength="240" placeholder="What should I focus on in my life right now?"></textarea></div>
         <div class="nmrow"><label class="t" for="nm">Your name <small>optional</small></label><input type="text" id="nm" maxlength="40" placeholder="So Oscar can say hi"></div>
         <fieldset><legend>What's it about?</legend><div class="chips" id="topics"></div></fieldset>
         <fieldset><legend>How are you feeling?</legend><div class="chips" id="feels"></div></fieldset>
@@ -219,6 +292,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
     <div class="recap" id="recap" hidden><div class="rtext"><span class="rq" id="rq"></span><span class="rmeta" id="rmeta"></span></div><button class="btn ghost sm" type="button" id="edit">New question</button></div>
     <div id="stage"></div>
   </div>
+  <aside class="deckprev" id="deckprev" aria-live="polite"><div class="dpstack" id="dpcard"></div><p class="dpname"><small>Your deck</small><span id="dpname"></span></p></aside>
 </div></section>
 
 <section class="band learn" id="learn"><div class="wrap">
@@ -298,8 +372,9 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
     <input type="search" id="find" placeholder="Search a card, bot or idea" aria-label="Search cards">
   </div>
   <div class="cx" id="cx"></div>
-  <div id="detail" aria-live="polite"></div>
 </div></section>
+
+<dialog class="cardbox" id="cardbox" aria-labelledby="cbtitle"><button class="x" type="button" id="cbx" aria-label="Close card details">&times;</button><div id="detail"></div></dialog>
 
 <section class="band how" id="how"><div class="wrap">
   <h2>How Oscar shuffles</h2>
@@ -315,7 +390,27 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">LivingBots tarot by Tim Livingston. Card meanings follow the traditional Rider-Waite-Smith reading, retold for students.</div></footer>
+<footer class="band foot" id="about"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>About</h3>
+      <p>Oscar's Reading Room is part of the <a href="https://livingbots.io">LivingBots</a> curriculum by Tim Livingston. Card meanings follow the traditional Rider-Waite-Smith deck, retold for students.</p>
+      <p><b>For fun and reflection.</b> Tarot can't predict the future, and nothing here is advice. If something big or hard is on your mind, talk to a parent, teacher, counselor or another adult you trust.</p>
+    </div>
+    <div>
+      <h3>Privacy</h3>
+      <p>No accounts. No ads. No tracking or analytics. Your name and question are never sent anywhere. They stay in this browser so the form remembers you next time.</p>
+      <p><button class="linkbtn" type="button" id="forget">Forget my answers</button> <span id="forgot" role="status"></span></p>
+      <p class="small">Fonts and art load from this site, not from outside services. Like any website, the host may keep standard server logs.</p>
+    </div>
+    <div>
+      <h3>Accessibility</h3>
+      <p>We aim to meet WCAG 2.1 AA. Everything works with a keyboard, cards have text labels for screen readers, and if your device asks for less motion, Oscar's glow and blinking stop.</p>
+      <p>Something hard to use? Tell us through <a href="https://livingbots.io">livingbots.io</a>.</p>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 Tim Livingston and LivingBots. Bot characters and card art are LivingBots originals. Fonts: IM Fell English and Alegreya Sans, SIL Open Font License.</p>
+</div></footer>
 
 <script>
 {
@@ -361,12 +456,10 @@ const rowOf=n=>n===0?0:n<=7?1:n<=14?2:3;
 /* Card faces are Tim's art in art/cards/NN.webp (480x800, 3:5, frame, numeral and title baked in).
    Reversed = rotate 180 and the #revf filter (light goes dark, lines go light: the Reverse Bot look). */
 function face(c,rev){return `<svg viewBox="0 0 120 200" class="cf" role="img" aria-label="${esc(c.name)}${rev?' reversed':''}"><g${rev?' filter="url(#revf)" transform="rotate(180 60 100)"':''}><image href="art/cards/${String(c.n).padStart(2,'0')}.webp" width="120" height="200"/></g></svg>`}
-const diam=Array.from({length:12},(_,i)=>`<path d="M${-60+i*20} 8L${40+i*20} 192M${180-i*20} 8L${80-i*20} 192" />`).join('');
-const CLASSIC=`<svg class="bk" viewBox="0 0 120 200" aria-hidden="true"><defs><clipPath id="bk"><rect x="8" y="8" width="104" height="184" rx="4"/></clipPath></defs><rect x="1" y="1" width="118" height="198" rx="7" fill="#5a1428" stroke="${G}" stroke-width="2"/><g clip-path="url(#bk)" stroke="${G}" stroke-width=".8" opacity=".35">${diam}</g><rect x="8" y="8" width="104" height="184" rx="4" fill="none" stroke="${G}" stroke-width="1.2"/><circle cx="60" cy="100" r="30" fill="#5a1428" stroke="${G}" stroke-width="1.5"/><circle cx="60" cy="100" r="20" fill="#cfe6ee" stroke="${G}" stroke-width="2"/><path d="M50 94q6-8 16-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="105" r="5" fill="#b9a6e0" opacity=".7"/><path d="M60 58l3 8h-6zM60 142l3-8h-6z" fill="${G}"/></svg>`;
 /* Card backs. Art lives in art/backs/ (600x1000, 3:5, rounded corners baked in). The deck is only the look: it never touches the seed or the draw. */
-const DECKS={gold:['Binary Gold','art/backs/binary-gold.webp'],corners:['Suit Corners','art/backs/suit-corners.webp'],diamond:['Diamond Suits','art/backs/diamond-suits.webp'],gear:['Big Gear','art/backs/big-gear.webp'],classic:['Classic',null]};
+const DECKS={gold:['Binary Gold','art/backs/binary-gold.webp'],corners:['Suit Corners','art/backs/suit-corners.webp'],diamond:['Diamond Suits','art/backs/diamond-suits.webp'],gear:['Big Gear','art/backs/big-gear.webp']};
 let deck='gold';
-const back=(id=deck)=>{const src=DECKS[id][1];return src?`<svg class="bk" viewBox="0 0 120 200" aria-hidden="true"><image href="${src}" width="120" height="200"/></svg>`:CLASSIC};
+const back=(id=deck)=>`<svg class="bk" viewBox="0 0 120 200" aria-hidden="true"><image href="${DECKS[id][1]}" width="120" height="200"/></svg>`;
 
 /* ----- reading engine ----- */
 const TOPICS={school:['School',[1,4,5,7,11,14,20,21]],friends:['Friends',[2,6,8,11,17,19]],family:['Family',[2,3,4,5,14,17]],project:['A project',[0,1,4,7,12,16,21]],change:['A big change',[0,6,10,12,13,16,20]],curious:['Just curious',[2,9,10,17,18]]};
@@ -407,6 +500,7 @@ function readingMode(on){
   else{$('#stage').innerHTML='';run=null;pose('main');seeCard(null);say(WELCOME)}
   $('#read').scrollIntoView({block:'start'});
 }
+$('#forget').addEventListener('click',()=>{try{localStorage.removeItem('oscar-tarot')}catch(e){}$('#nm').value='';$('#forgot').textContent='Done. Nothing is saved now.'});
 $('#edit').addEventListener('click',()=>{readingMode(false);$('#q').focus()});
 if(!calmMotion)(function loop(){setTimeout(()=>{blink();loop()},3500+Math.random()*3500)})();
 
@@ -444,7 +538,7 @@ function deal(){
   run.deal=run.picks.map((k,i)=>{const ci=run.fan[k];const r=mulberry((run.seed^Math.imul(k+1,2654435761)^Math.imul(i+7,40503))>>>0)();return{ci,rev:r<run.revP,pos:pos[i]}});
   const cls=run.spread==='one'?'s1':run.spread==='three'?'s3':'s5';
   $('#stage').innerHTML=`<div class="spread ${cls}" id="spread">${run.deal.map((d,i)=>`<div class="pos"><button type="button" class="slot" data-i="${i}" aria-label="${d.pos[1]}: face down. Tap to turn over"><div class="flip"><div class="side">${back()}</div><div class="side fr">${face(C[d.ci],d.rev)}</div></div></button><p>${d.pos[1]}</p></div>`).join('')}</div><div class="tools center" id="alltools"><button class="btn ghost" type="button" id="all">Turn them all over</button></div><div id="log"></div>`;
-  $('#spread').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)flip(+b.dataset.i)});
+  $('#spread').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;if(b.classList.contains('on'))detail(run.deal[i].ci);else flip(i)});
   $('#all').addEventListener('click',()=>run.deal.forEach((d,i)=>flip(i)));
   say('Now turn them over, one at a time. I will tell you what I see, and what each card means.');
   pose('revealing');
@@ -463,13 +557,13 @@ function reading(d){
 function flip(i){
   const slot=document.querySelector(`.slot[data-i="${i}"]`);if(!slot||slot.classList.contains('on'))return;
   slot.classList.add('on');const d=run.deal[i],c=C[d.ci];
-  slot.setAttribute('aria-label',`${d.pos[1]}: ${c.name}${d.rev?' reversed':''}`);
+  slot.setAttribute('aria-label',`${d.pos[1]}: ${c.name}${d.rev?' reversed':''}. Open card details`);
   const {s,tip}=reading(d);
   say(s);
   seeCard(c,d.rev);
   if(c.bot==='Oscar')pose('thats-me',2400);else if(d.rev||c.n===13||c.n===16)pose('calm',2400);else pose('main');
   const art=document.createElement('article');art.className='entry';
-  art.innerHTML=`<div class="mini">${face(c,d.rev)}</div><div><div class="pl">${esc(d.pos[1])}</div><h3>${esc(c.name)}${d.rev?' (reversed)':''}</h3><p class="kw">${c.r} · ${esc(c.keys)}</p><p class="say">${esc(s)}</p><p class="say"><b>${esc(tip)}</b></p><details><summary>Learn this card</summary>${facts(c,d.rev)}</details></div>`;
+  art.innerHTML=`<button class="mini mc" type="button" data-c="${c.n}" aria-label="${esc(c.name)}: open card details">${face(c,d.rev)}</button><div><div class="pl">${esc(d.pos[1])}</div><h3>${esc(c.name)}${d.rev?' (reversed)':''}</h3><p class="kw">${c.r} · ${esc(c.keys)}</p><p class="say">${esc(s)}</p><p class="say"><b>${esc(tip)}</b></p><details><summary>Learn this card</summary>${facts(c,d.rev)}</details></div>`;
   $('#log').appendChild(art);
   run.flipped++;
   if(run.flipped===run.deal.length){$('#alltools').hidden=true;setTimeout(summary,600)}
@@ -514,15 +608,19 @@ function renderHow(){
 }
 
 $('#ask').addEventListener('submit',e=>{e.preventDefault();shuffle()});
-$('#decks').addEventListener('change',e=>{deck=e.target.value;document.querySelectorAll('#stage .bk').forEach(el=>{el.outerHTML=back()});store.set({...store.get(),deck})});
+const showDeck=()=>{$('#dpcard').innerHTML=back();$('#dpname').textContent=DECKS[deck][0]};
+showDeck();
+$('#decks').addEventListener('change',e=>{deck=e.target.value;showDeck();document.querySelectorAll('#stage .bk').forEach(el=>{el.outerHTML=back()});store.set({...store.get(),deck})});
 
 /* ----- learn + codex ----- */
 $('#journey').innerHTML=ROWS.map(r=>`<div class="jrow"><h4>${r.t}<span>${r.s}</span></h4><div class="jcards">${r.c.map(i=>`<button class="mc" type="button" data-c="${i}" aria-label="${esc(C[i].name)}">${face(C[i])}</button>`).join('')}</div></div>`).join('');
 function renderCx(f){const t=(f||'').toLowerCase();$('#cx').innerHTML=C.filter(c=>!t||(c.name+' '+c.bot+' '+c.keys+' '+c.r).toLowerCase().includes(t)).map(c=>`<button class="mc" type="button" data-c="${c.n}">${face(c)}<small>${esc(c.bot)}</small></button>`).join('')||'<p>No card matches that. Try a bot name or an idea like "change".</p>'}
-function detail(n,scroll){const c=C[n];$('#detail').innerHTML=`<div class="big">${face(c)}</div><div><h3 style="font-size:30px">${c.r}. ${esc(c.name)}<span class="badge">${c.set?'Cast':'Suggested cast'}</span></h3><p class="kw" style="color:var(--soft)">${esc(c.bot)} · ${esc(c.keys)}</p><p><b>Upright:</b> ${esc(c.up)}</p><p><b>Reversed:</b> ${esc(c.rv)}</p><dl class="facts"><dt>Classic picture</dt><dd>${esc(c.rws)}</dd><dt>LivingBots card</dt><dd>${esc(c.scene)}</dd><dt>Symbol swaps</dt><dd>${esc(c.swaps)}</dd><dt>Try this</dt><dd>${esc(c.doo)}</dd><dt>Watch for</dt><dd>${esc(c.watch)}</dd><dt>Ask yourself</dt><dd>${esc(c.ask)}</dd><dt>On the journey</dt><dd>${ROWS[rowOf(n)].t} (${ROWS[rowOf(n)].s})</dd></dl><div class="rb">${face(c,true)}${esc(c.rbot)}</div></div>`;if(scroll)$('#detail').scrollIntoView({block:'nearest'})}
-renderCx();detail(0);
+function detail(n){const c=C[n];$('#detail').innerHTML=`<div class="big">${face(c)}</div><div><h3 id="cbtitle" style="font-size:30px">${c.r}. ${esc(c.name)}<span class="badge">${c.set?'Cast':'Suggested cast'}</span></h3><p class="kw" style="color:var(--soft)">${esc(c.bot)} · ${esc(c.keys)}</p><p><b>Upright:</b> ${esc(c.up)}</p><p><b>Reversed:</b> ${esc(c.rv)}</p><dl class="facts"><dt>Classic picture</dt><dd>${esc(c.rws)}</dd><dt>LivingBots card</dt><dd>${esc(c.scene)}</dd><dt>Symbol swaps</dt><dd>${esc(c.swaps)}</dd><dt>Try this</dt><dd>${esc(c.doo)}</dd><dt>Watch for</dt><dd>${esc(c.watch)}</dd><dt>Ask yourself</dt><dd>${esc(c.ask)}</dd><dt>On the journey</dt><dd>${ROWS[rowOf(n)].t} (${ROWS[rowOf(n)].s})</dd></dl><div class="rb">${face(c,true)}${esc(c.rbot)}</div></div>`;const box=$('#cardbox');if(!box.open)box.showModal();box.scrollTop=0}
+renderCx();
+$('#cbx').addEventListener('click',()=>$('#cardbox').close());
+$('#cardbox').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#cardbox').close()});
 $('#find').addEventListener('input',e=>renderCx(e.target.value));
-document.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;const n=+b.dataset.c;detail(n,true);if(b.closest('#journey'))$('#cards').scrollIntoView()});
+document.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;detail(+b.dataset.c)});
 }
 </script>
 </body>

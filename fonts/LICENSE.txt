@@ -1,0 +1,6 @@
+Fonts in this folder are served from the site itself so visitors' browsers never contact a font service.
+
+IM Fell English and IM Fell English SC: by Igino Marini. SIL Open Font License 1.1.
+Alegreya Sans: by Juan Pablo del Peral, Huerta Tipografica. SIL Open Font License 1.1.
+
+Downloaded from Google Fonts (Latin subset only). Full license text: https://openfontlicense.org

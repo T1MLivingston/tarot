@@ -52,7 +52,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(700)
         page.click("#all")
         page.wait_for_timeout(300)
-        labels = page.eval_on_selector_all(".slot", "els => els.map(e => e.getAttribute('aria-label'))")
+        labels = page.eval_on_selector_all(".slot", "els => els.map(e => e.getAttribute('aria-label').replace('. Open card details', ''))")
 
         seed, weights, fan = solution.shuffle(name, q, topic, feel, spread, day)
         hand = solution.deal(seed, fan, picks, FEELS[feel][2] if rev else 0)
