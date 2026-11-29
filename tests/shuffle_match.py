@@ -43,8 +43,7 @@ with sync_playwright() as p:
         page.click(f"label[for=topic-{topic}]")
         page.click(f"label[for=feel-{feel}]")
         page.click(f"label[for=spread-{spread}]")
-        if not rev:
-            page.uncheck("#rev")
+        page.set_checked("#rev", rev)
         page.click("button[type=submit]")
         page.wait_for_timeout(200)
         site_seed = int(page.inner_text("#hSeed"))

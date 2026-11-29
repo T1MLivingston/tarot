@@ -37,11 +37,27 @@ nav.top a{text-decoration:none;font-size:15px;padding:8px 2px;opacity:.9}
 nav.top a:hover,nav.top a:focus-visible{opacity:1;color:var(--gold2)}
 /* table */
 .table{background:radial-gradient(ellipse at 30% 20%,#6a1d36 0,var(--wine) 45%,var(--wine2) 100%);color:#f6ead2}
-.table .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.table .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:19px;max-width:34em;color:#f0dfc0;margin-bottom:14px}
+#read.band{padding-top:clamp(20px,3vw,40px)}
+.ask{gap:14px!important}
+.askpane h1{margin-bottom:.25em}
+.nmrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.nmrow label.t{margin:0}.nmrow input{max-width:280px;flex:1 1 200px}
+.ask label.t small,.ask legend small{font:14px 'Alegreya Sans',sans-serif;opacity:.7;margin-left:8px;letter-spacing:0}
+#q{min-height:84px;font-size:19px}
+.btn.big{font-size:21px;min-height:56px;padding:12px 32px}
+.btn.sm{font-size:16px;min-height:44px;padding:8px 16px}
+/* Reading mode: the form folds into this bar and the cards take over. */
+.recap{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;justify-content:space-between;background:#ffffff0f;border:1.5px solid #c99a3a66;border-radius:14px;padding:12px 16px}
+[hidden]{display:none!important}
+.rtext{display:grid;gap:2px;min-width:0;flex:1 1 0}
+.rq{font:21px/1.25 'IM Fell English',Georgia,serif;color:#fbf0d8;overflow-wrap:anywhere}
+.rmeta{font-size:14px;color:#e2cfa9}
 .oscar{position:sticky;top:76px;text-align:center}
+.bubble{font-size:17px}
 /* Oscar stage. All poses share one 1024x1280 canvas (shown at 640x800), so they swap in place.
    Ball and eye spots come from Tim's asset-map.json, as % of that canvas. */
-.ostage{position:relative;width:100%;max-width:300px;aspect-ratio:4/5;margin:0 auto}
+.ostage{position:relative;width:100%;max-width:360px;aspect-ratio:4/5;margin:0 auto}
 .ostage>img,.ostage>div{position:absolute;display:block}
 .obody{inset:0;width:100%;height:100%;z-index:4}
 .oball{inset:0;width:100%;height:100%;z-index:2}
@@ -68,8 +84,8 @@ form.ask{display:grid;gap:16px}
 .chips input:checked+label{background:var(--gold);color:#2e0b17;border-color:var(--gold);font-weight:700}
 .chips input:focus-visible+label,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .chips label small{opacity:.75;margin-left:6px;font-size:13px}
-.decks label{gap:10px;padding:6px 14px 6px 6px;border-radius:12px}
-.decks svg{width:30px;height:50px;flex:none;display:block}
+.decks{gap:8px}.decks label{flex-direction:column;gap:4px;padding:6px 4px 5px;border-radius:10px;width:76px;min-height:0;font-size:12px;line-height:1.1;text-align:center}
+.decks svg{width:32px;height:53px;flex:none;display:block}
 .hint2{font-size:14px;opacity:.75;margin:8px 0 0}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .btn{font:18px 'IM Fell English SC',serif;min-height:48px;padding:10px 24px;border-radius:10px;border:0;background:var(--gold);color:#2e0b17;cursor:pointer;box-shadow:0 4px 0 #8a6420}
@@ -79,18 +95,20 @@ form.ask{display:grid;gap:16px}
 .tog input{width:20px;height:20px;accent-color:var(--gold)}
 /* fan + spread */
 #stage{margin-top:26px}
-.fan{display:flex;justify-content:center;padding:26px 0 10px}
-.fan button{flex:0 0 auto;width:min(92px,15vw);aspect-ratio:3/5;margin-inline:min(-6px,-1vw);border:0;padding:0;background:none;cursor:pointer;transition:transform .25s;position:relative}
+.fan{display:flex;justify-content:center;padding:44px 0 12px}
+/* Sizes are % of the fan, so nine cards always fit (9 x 14% minus 8 overlaps of 4.8% = 87.6%) and each card's center stays uncovered for tapping. */
+.fan button{flex:0 0 auto;width:14%;max-width:124px;aspect-ratio:3/5;margin-inline:-2.4%;border:0;padding:0;background:none;cursor:pointer;transition:transform .25s;position:relative}
 .fan button svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px #0006)}
 .fan button:hover{z-index:2}
 .fan button.pk{z-index:3}
 .fan button .no{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2e0b17;border-radius:50%;width:26px;height:26px;font:700 14px/26px 'Alegreya Sans';display:none}
 .fan button.pk .no{display:block}
-.hint{text-align:center;color:#e9d7b5;font-size:15px;margin:4px 0 0}
-.spread{display:grid;gap:clamp(10px,2vw,22px);justify-content:center;margin:22px 0 8px}
-.spread.s1{grid-template-columns:minmax(0,170px)}
-.spread.s3{grid-template-columns:repeat(3,minmax(0,160px))}
-.spread.s5{grid-template-columns:repeat(3,minmax(0,140px));grid-template-areas:". lead ." "crew mission obstacle" ". next ."}
+.hint{text-align:center;color:#f0dfc0;font-size:18px;margin:10px 0 0}
+.spread{display:flex;flex-wrap:wrap;gap:clamp(10px,2vw,24px);justify-content:center;margin:22px 0 8px}
+.pos{width:var(--cw)}
+.s1 .pos{--cw:min(280px,62%)}
+.s3 .pos{--cw:min(250px,30.5%)}
+.s5{gap:14px}.s5 .pos{--cw:min(170px,calc((100% - 56px)/5))}
 .pos{text-align:center}
 .pos p{font:15px 'IM Fell English SC',serif;color:var(--gold2);margin:8px 0 0;max-width:none}
 .slot{width:100%;aspect-ratio:3/5;border:0;padding:0;background:none;cursor:pointer;perspective:900px;display:block}
@@ -118,6 +136,11 @@ dl.facts dt{font-weight:700;color:#7a1f37}dl.facts dd{margin:0}
 .sum ul{margin:0 0 12px;padding-left:20px}
 .sum .seed{font-size:14px;color:#d7c3a0}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tools.center{justify-content:center;margin-top:18px}
+.again{background:#fbf4e2;color:#231a1c;border-radius:14px;padding:18px 20px;box-shadow:0 6px 0 #00000030}
+.again label.t{font:21px 'IM Fell English',serif;color:#7a1f37;display:block;margin-bottom:8px}
+.again .arow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.again textarea{flex:1 1 260px;min-height:64px;font:17px 'Alegreya Sans',sans-serif;background:#fff;color:#231a1c;border:2px solid #c99a3a;border-radius:10px;padding:10px 12px;resize:vertical}
+.linkish{background:none;border:0;padding:8px 0 0;color:#7a1f37;text-decoration:underline;cursor:pointer;font:inherit;font-size:15px}
 /* learn */
 .learn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(18px,3vw,36px)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
@@ -158,8 +181,8 @@ th{font:15px 'IM Fell English SC',serif}
 .wbar i{display:block;height:12px;border-radius:6px;background:var(--gold)}
 .wbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-@media(max-width:860px){.table .wrap{grid-template-columns:minmax(0,1fr)}.oscar{position:static;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;align-items:center;text-align:left}.ostage{order:-1}.bubble:after{left:-10px;top:24px;bottom:auto;border:10px solid transparent;border-right-color:#fbf4e2;border-left:0;transform:none}}
-@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:62px minmax(0,1fr);padding:14px}#detail{grid-template-columns:minmax(0,1fr)}#detail .big{max-width:200px}.jrow{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dd{margin-bottom:6px}.spread.s5{grid-template-columns:repeat(3,minmax(0,1fr))}.spread.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px}nav.top b{flex:none;font-size:17px}nav.top a{flex:none;font-size:14px}}
+@media(max-width:860px){.table .wrap{grid-template-columns:minmax(0,1fr)}.oscar{position:static;display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:12px;align-items:center;text-align:left}.ostage{order:-1}.bubble:after{left:-10px;top:24px;bottom:auto;border:10px solid transparent;border-right-color:#fbf4e2;border-left:0;transform:none}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:62px minmax(0,1fr);padding:14px}#detail{grid-template-columns:minmax(0,1fr)}#detail .big{max-width:200px}.jrow{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dd{margin-bottom:6px}.s5 .pos{--cw:30%}.fan button{width:16.5%;margin-inline:-3.5%}.fan{padding-top:36px}.lede{font-size:17px}.rq{font-size:19px}.decks label{width:64px}.recap{padding:10px 12px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px}nav.top b{flex:none;font-size:17px}nav.top a{flex:none;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.oglow{animation:none}.oseen{transition:none}.flip,.mc svg,.fan button{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -176,23 +199,24 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
     </div>
   </aside>
 
-  <div>
-    <h1>Let Oscar read your cards</h1>
-    <p>Tell Oscar what's on your mind. Your words, your topic and today's date set how the deck is shuffled, so the same question on the same day gives the same cards. Then you pick the cards yourself.</p>
-    <form class="ask" id="ask" autocomplete="off">
-      <div class="row2">
-        <div><label class="t" for="nm">Your name</label><input type="text" id="nm" maxlength="40" placeholder="Optional"></div>
+  <div class="rmain">
+    <div class="askpane" id="askpane">
+      <h1>Let Oscar read your cards</h1>
+      <p class="lede">Ask a question. Pick your cards. Oscar teaches you what each one means. Same question, same day, same cards.</p>
+      <form class="ask" id="ask" autocomplete="off">
         <div><label class="t" for="q">Your question</label><textarea id="q" maxlength="240" placeholder="What should I focus on for my science project?"></textarea></div>
-      </div>
-      <fieldset><legend>What's it about?</legend><div class="chips" id="topics"></div></fieldset>
-      <fieldset><legend>How are you feeling?</legend><div class="chips" id="feels"></div></fieldset>
-      <fieldset><legend>Choose a spread</legend><div class="chips" id="spreads"></div></fieldset>
-      <fieldset><legend>Choose your deck</legend><div class="chips decks" id="decks"></div><p class="hint2">The deck changes the look. Your cards stay the same.</p></fieldset>
-      <div class="go">
-        <button class="btn" type="submit">Shuffle the deck</button>
-        <label class="tog"><input type="checkbox" id="rev" checked> Let Reverse Bots appear (upside-down cards)</label>
-      </div>
-    </form>
+        <div class="nmrow"><label class="t" for="nm">Your name <small>optional</small></label><input type="text" id="nm" maxlength="40" placeholder="So Oscar can say hi"></div>
+        <fieldset><legend>What's it about?</legend><div class="chips" id="topics"></div></fieldset>
+        <fieldset><legend>How are you feeling?</legend><div class="chips" id="feels"></div></fieldset>
+        <fieldset><legend>Choose a spread</legend><div class="chips" id="spreads"></div></fieldset>
+        <fieldset><legend>Choose your deck <small>Just the look. Your cards stay the same.</small></legend><div class="chips decks" id="decks"></div></fieldset>
+        <div class="go">
+          <button class="btn big" type="submit">Shuffle the deck</button>
+          <label class="tog"><input type="checkbox" id="rev"> Let Reverse Bots appear (upside-down cards)</label>
+        </div>
+      </form>
+    </div>
+    <div class="recap" id="recap" hidden><div class="rtext"><span class="rq" id="rq"></span><span class="rmeta" id="rmeta"></span></div><button class="btn ghost sm" type="button" id="edit">New question</button></div>
     <div id="stage"></div>
   </div>
 </div></section>
@@ -364,7 +388,7 @@ $('#decks').innerHTML=Object.entries(DECKS).map(([k,v])=>`<input type="radio" na
 
 const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
 const store={get(){try{return JSON.parse(localStorage.getItem('oscar-tarot')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('oscar-tarot',JSON.stringify(o))}catch(e){}}};
-{const s=store.get();if(s.nm)$('#nm').value=s.nm;if(DECKS[s.deck])deck=s.deck;for(const k of ['topic','feel','spread','deck']){if(s[k]){const r=document.getElementById(`${k}-${s[k]}`);if(r)r.checked=true}}if(s.rev===false)$('#rev').checked=false}
+{const s=store.get();if(s.nm)$('#nm').value=s.nm;if(DECKS[s.deck])deck=s.deck;for(const k of ['topic','feel','spread','deck']){if(s[k]){const r=document.getElementById(`${k}-${s[k]}`);if(r)r.checked=true}}if(s.revOn===true)$('#rev').checked=true}
 
 let run=null;
 const say=t=>{$('#say').textContent=t};
@@ -375,11 +399,20 @@ const calmMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pose(p,back){clearTimeout(OS.t);OS.pose=p;OS.body.src=`art/oscar/${p}.webp`;OS.st.classList.toggle('ball-on',p==='main');if(back)OS.t=setTimeout(()=>pose('main'),back)}
 function seeCard(c,rev){OS.seen.classList.toggle('on',!!c);OS.seen.classList.toggle('rev',!!rev);if(c)OS.seen.style.backgroundImage=`url(art/cards/${String(c.n).padStart(2,'0')}.webp)`}
 function blink(ms=160){if(OS.pose!=='main')return;OS.st.classList.add('blink');setTimeout(()=>OS.st.classList.remove('blink'),ms)}
+/* Two modes. Asking: the full form. Reading: the form folds into the recap bar and the cards take the stage. */
+const WELCOME=$('#say').textContent;
+function readingMode(on){
+  $('#askpane').hidden=on;$('#recap').hidden=!on;$('#read').classList.toggle('reading',on);
+  if(on){$('#rq').textContent=run.q?`\u201C${run.q}\u201D`:'No question. Just curious.';$('#rmeta').textContent=[run.nm,TOPICS[run.topic][0],FEELS[run.feel][0],SPREADS[run.spread][0],run.revP?'Reverse Bots on':'Reverse Bots off'].filter(Boolean).join(' \u00B7 ')}
+  else{$('#stage').innerHTML='';run=null;pose('main');seeCard(null);say(WELCOME)}
+  $('#read').scrollIntoView({block:'start'});
+}
+$('#edit').addEventListener('click',()=>{readingMode(false);$('#q').focus()});
 if(!calmMotion)(function loop(){setTimeout(()=>{blink();loop()},3500+Math.random()*3500)})();
 
 function shuffle(){
   const nm=$('#nm').value.trim(),q=$('#q').value.trim(),topic=val('topic'),feel=val('feel'),spread=val('spread'),allowRev=$('#rev').checked;
-  store.set({nm,topic,feel,spread,rev:allowRev,deck});
+  store.set({nm,topic,feel,spread,revOn:allowRev,deck});
   const day=new Date().toLocaleDateString('en-CA');
   const text=[nm,q,topic,feel,spread,day].join('|').toLowerCase();
   const seed=cyrb53(text)%4294967296;
@@ -397,7 +430,7 @@ function shuffle(){
   renderFan();renderHow();
   const n=SPREADS[spread][2].length;
   say(`${nm?nm+', ':''}I've shuffled with your words. Nine cards have drifted toward you. Pick ${n===1?'one':n===3?'three':'five'}. Don't think too hard. Go with your gut.`);
-  $('#stage').scrollIntoView({block:'start'});
+  readingMode(true);
 }
 
 function renderFan(){
@@ -410,7 +443,7 @@ function deal(){
   const pos=SPREADS[run.spread][2];
   run.deal=run.picks.map((k,i)=>{const ci=run.fan[k];const r=mulberry((run.seed^Math.imul(k+1,2654435761)^Math.imul(i+7,40503))>>>0)();return{ci,rev:r<run.revP,pos:pos[i]}});
   const cls=run.spread==='one'?'s1':run.spread==='three'?'s3':'s5';
-  $('#stage').innerHTML=`<div class="spread ${cls}" id="spread">${run.deal.map((d,i)=>`<div class="pos" style="${cls==='s5'?`grid-area:${d.pos[0]}`:''}"><button type="button" class="slot" data-i="${i}" aria-label="${d.pos[1]}: face down. Tap to turn over"><div class="flip"><div class="side">${back()}</div><div class="side fr">${face(C[d.ci],d.rev)}</div></div></button><p>${d.pos[1]}</p></div>`).join('')}</div><div class="tools"><button class="btn ghost" type="button" id="all">Turn them all over</button></div><div id="log"></div>`;
+  $('#stage').innerHTML=`<div class="spread ${cls}" id="spread">${run.deal.map((d,i)=>`<div class="pos"><button type="button" class="slot" data-i="${i}" aria-label="${d.pos[1]}: face down. Tap to turn over"><div class="flip"><div class="side">${back()}</div><div class="side fr">${face(C[d.ci],d.rev)}</div></div></button><p>${d.pos[1]}</p></div>`).join('')}</div><div class="tools center" id="alltools"><button class="btn ghost" type="button" id="all">Turn them all over</button></div><div id="log"></div>`;
   $('#spread').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)flip(+b.dataset.i)});
   $('#all').addEventListener('click',()=>run.deal.forEach((d,i)=>flip(i)));
   say('Now turn them over, one at a time. I will tell you what I see, and what each card means.');
@@ -439,7 +472,7 @@ function flip(i){
   art.innerHTML=`<div class="mini">${face(c,d.rev)}</div><div><div class="pl">${esc(d.pos[1])}</div><h3>${esc(c.name)}${d.rev?' (reversed)':''}</h3><p class="kw">${c.r} · ${esc(c.keys)}</p><p class="say">${esc(s)}</p><p class="say"><b>${esc(tip)}</b></p><details><summary>Learn this card</summary>${facts(c,d.rev)}</details></div>`;
   $('#log').appendChild(art);
   run.flipped++;
-  if(run.flipped===run.deal.length)setTimeout(summary,600);
+  if(run.flipped===run.deal.length){$('#alltools').hidden=true;setTimeout(summary,600)}
 }
 
 function facts(c,rev){return `<dl class="facts"><dt>Classic picture</dt><dd>${esc(c.rws)}</dd><dt>LivingBots card</dt><dd>${esc(c.scene)}</dd><dt>Symbol swaps</dt><dd>${esc(c.swaps)}</dd><dt>Upright</dt><dd>${esc(c.up)}</dd><dt>Reversed</dt><dd>${esc(c.rv)} ${esc(c.rbot)}</dd><dt>On the journey</dt><dd>${ROWS[rowOf(c.n)].t} (${ROWS[rowOf(c.n)].s})</dd><dt>Ask yourself</dt><dd>${esc(c.ask)}</dd></dl>`}
@@ -461,11 +494,15 @@ function summary(){
   else lines.push(`One Reverse Bot slipped in${revs>1?' more than once':''}. Notice the doubt, then keep going.`);
   const qs=cards.map(i=>`<li>${esc(C[i].ask)}</li>`).join('');
   const el=document.createElement('div');el.className='sum';
-  el.innerHTML=`<h3>Oscar's last word${run.nm?', for '+esc(run.nm):''}</h3>${run.q?`<p><i>You asked: "${esc(run.q)}"</i></p>`:''}<p>${lines.map(esc).join(' ')}</p><p>Before you go, think about these:</p><ul>${qs}</ul><p>The ball shows the past. The future is yours to build.</p><p class="seed">Seed ${run.seed}. Ask the same thing tomorrow and the deck will shuffle differently.</p><div class="tools"><button class="btn" type="button" id="again">Ask again</button><button class="btn ghost" type="button" id="copy">Copy my reading</button></div>`;
+  el.innerHTML=`<h3>Oscar's last word${run.nm?', for '+esc(run.nm):''}</h3>${run.q?`<p><i>You asked: "${esc(run.q)}"</i></p>`:''}<p>${lines.map(esc).join(' ')}</p><p>Before you go, think about these:</p><ul>${qs}</ul><p>The ball shows the past. The future is yours to build.</p><p class="seed">Seed ${run.seed}. Ask the same thing tomorrow and the deck will shuffle differently.</p><div class="tools"><button class="btn ghost" type="button" id="copy">Copy my reading</button></div>`;
   $('#log').appendChild(el);
   say('That is the whole reading. Remember, the cards are a mirror, not a map. What you do next is up to you.');
   pose('main');seeCard(null);blink(1100);
-  $('#again').addEventListener('click',()=>{$('#read').scrollIntoView();$('#q').focus()});
+  const ag=document.createElement('form');ag.className='again';ag.autocomplete='off';
+  ag.innerHTML=`<label class="t" for="q2">Ask Oscar something else</label><div class="arow"><textarea id="q2" maxlength="240" placeholder="Type a new question"></textarea><button class="btn" type="submit">Shuffle again</button></div><button class="linkish" type="button" id="again">Change the topic, feeling or spread</button>`;
+  $('#log').appendChild(ag);
+  ag.addEventListener('submit',e=>{e.preventDefault();const t=$('#q2').value.trim();if(!t){$('#q2').focus();return}$('#q').value=t;shuffle()});
+  $('#again').addEventListener('click',()=>{readingMode(false);$('#q').value='';$('#q').focus()});
   $('#copy').addEventListener('click',async e=>{const t=[`Oscar's reading${run.q?` for: ${run.q}`:''}`,...ds.map(d=>{const r=reading(d);return `${d.pos[1]}: ${C[d.ci].name}${d.rev?' (reversed)':''}. ${r.s} ${r.tip}`}),lines.join(' ')].join('\n\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked here'}});
 }
 

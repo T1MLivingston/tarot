@@ -25,7 +25,13 @@ A teaching website where Oscar, the LivingBots clairvoyant, gives you a tarot re
 If you change `C` order, `TOPICS`, `FEELS`, `SPREADS`, `WORDS`, the weight bonuses, the fan size, the seed text or the hash/PRNG in index.html, update `mission/oscar_deck.py` / `oscar_random.py` / `solution.py` to match, regenerate the `EXPECTED` block in `mission/check.py` from `solution.py`, and run `python tests/shuffle_match.py`.
 
 ## How index.html is organized
-Sections: `#read` (Oscar + form + fan + spread + reading log), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
+Sections: `#read` (Oscar + form + fan + spread + reading log; see Reading flow below), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
+
+Reading flow (`#read`) has two modes, switched by `readingMode(on)`:
+- Asking: `#askpane` shows h1, lede and the form. Question first and biggest, name is a small optional row, then topic, feeling, spread, deck tiles, and the Shuffle button with the Reverse Bots toggle. Reverse Bots default OFF; the choice is saved as `revOn` in localStorage.
+- Reading: the form hides and `#recap` shows the question plus topic, feeling, spread and Reverse Bots state, with a "New question" button that goes back to asking (clears the stage, resets Oscar). Oscar (sticky, up to 360px wide) and the cards share the screen.
+- Card sizes are % of their container so they fit any width: fan cards 14% wide with -2.4% margins (phone 16.5% / -3.5%, so each card's center stays tappable). Spreads use `--cw`: one card 280px, three cards 250px, Crew spread is one row of five in reading order (phone wraps 3 + 2).
+- After the summary, an "Ask Oscar something else" box (`.again`) reshuffles with a new question and the same settings. Its link opens the full form.
 
 Script landmarks (all inside one `{ }` block at the end of body):
 - `SHEET`: `scene`, `swaps`, `rbot` arrays. Started from the casting CSV. `scene` and `swaps` were rewritten to match the finished art (all cards except the Hermit, which waits on Tim naming its bot), so the art, not the CSV, is now the source of truth for what each card shows.
