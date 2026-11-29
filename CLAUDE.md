@@ -27,7 +27,7 @@ If you change `C` order, `TOPICS`, `FEELS`, `SPREADS`, `WORDS`, the weight bonus
 Sections: `#read` (Oscar + form + fan + spread + reading log), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
 
 Script landmarks (all inside one `{ }` block at the end of body):
-- `SHEET`: `scene`, `swaps`, `rbot` arrays copied from the casting CSV.
+- `SHEET`: `scene`, `swaps`, `rbot` arrays. Started from the casting CSV. `scene` and `swaps` were rewritten to match the finished art (all cards except the Hermit, which waits on Tim naming its bot), so the art, not the CSV, is now the source of truth for what each card shows.
 - `C`: the 22 cards. Each row is `[name, bot, keywords, upright, reversed, classic RWS picture, do tip, watch tip, reflection question, cast(1)/suggested(0)]`, then merged with SHEET. The card number `n` picks the art file.
 - `face(c, rev)`: renders a card as an SVG wrapping `<image href="art/cards/NN.webp">`. `rev=true` rotates 180 and applies the `#revf` SVG filter (black with white lines = Reverse Bot look). Do not switch this back to a CSS filter: CSS filters on nested SVG blank out inside the 3D flip in Chrome.
 - `DECKS` and `back()`: card back choices (Binary Gold default, Suit Corners, Diamond Suits, Big Gear, Classic SVG). The chosen deck is saved in localStorage. It is only the look and never touches the seed, so the Python mission doesn't care about it.
@@ -40,11 +40,13 @@ Script landmarks (all inside one `{ }` block at the end of body):
 - Inputs remembered in localStorage key `oscar-tarot` (wrapped in try/catch).
 
 ## Casting (as built)
-0 Fool Zero, I Magician Beta*, II High Priestess Echo*, III Empress India, IV Emperor Alpha, V Hierophant Papa, VI Lovers Romeo & Juliet, VII Chariot Foxtrot, VIII Strength November, IX Hermit Oscar, X Wheel Lima*, XI Justice Zulu*, XII Hanged Man Sierra*, XIII Death Kilo, XIV Temperance X-ray, XV Devil Whiskey, XVI Tower Hotel, XVII Star Quebec*, XVIII Moon Oscar, XIX Sun Victor (Delta rides on his back), XX Judgement Yankee, XXI World Golf. (* = suggested, not locked.)
+0 Fool Zero, I Magician Beta*, II High Priestess Echo*, III Empress India, IV Emperor Alpha, V Hierophant Papa, VI Lovers Romeo & Juliet, VII Chariot Foxtrot, VIII Strength November, IX Hermit Oscar, X Wheel Lima*, XI Justice Zulu*, XII Hanged Man Sierra*, XIII Death Kilo, XIV Temperance X-ray, XV Devil Whiskey, XVI Tower Hotel, XVII Star Quebec*, XVIII Moon Oscar, XIX Sun Victor, XX Judgement Yankee, XXI World Golf. (* = suggested, not locked.)
 
 Fixes vs. the CSV, confirmed with Tim:
 - The CSV's Bot column had Justice = Kilo and Death = Zulu, but the descriptions were the reverse. Built as Justice = Zulu (from Planet XYZ, signs with glowing orb hands) and Death = Kilo (Key and Low, squares side and circles side).
 - CSV says Hermit = Charlie, but the scene and notes say Oscar. Built as Oscar. Oscar holds two cards (Hermit and Moon) and says "Ha. That's me." when either is drawn.
+- The Sun art shows Victor alone, so Delta no longer rides on his back.
+- Open question: the Hermit art is not Oscar (Oscar is on the Moon). Tim says it's a different bot; waiting on the name. Until then IX is still listed as Oscar with the old scene text.
 - Unplaced bots: Charlie, Mike, Tango, Uniform, Delta. Planned for Minor Arcana court cards (Page, Knight, Queen, King).
 
 ## Bot quick reference (for writing copy)
