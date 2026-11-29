@@ -25,11 +25,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the site folder
-        # Only the page and the student mission files go online.
+        # Only the page, its art and the student mission files go online.
         # The answer key, tests and notes stay in the repo.
         run: |
           mkdir -p _site/mission
           cp index.html _site/
+          cp -r art _site/
           cp mission/README.md mission/starter.py mission/check.py mission/oscar_deck.py mission/oscar_random.py _site/mission/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

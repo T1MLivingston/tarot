@@ -10,13 +10,14 @@ A teaching website where Oscar, the LivingBots clairvoyant, gives you a tarot re
 - Oscar's catchphrase: "The ball shows the past. The future is yours to build." His crystal ball sees the past, not the future.
 
 ## Files
-- `index.html`: the whole site. One self-contained file (HTML, CSS, JS, inline SVG). No build step. Open it in a browser.
+- `index.html`: the whole site. One file (HTML, CSS, JS, inline SVG). No build step. Open it in a browser. The only outside files it loads are the card backs.
+- `art/backs/`: Tim's card back art, one per deck. Each is 600x1000 webp (3:5, same as the card faces) with rounded corners baked in. To add a deck, drop in a 3:5 image and add a line to `DECKS`.
 - `data/major-arcana-casting.csv`: Tim's original casting sheet (source of truth for scenes, symbol swaps, Reverse Bot lines). Note the fixes below.
 - `reference/rws-major-arcana-inspo.jpg`: the Rider-Waite-Smith Major Arcana grid Tim started from.
 - `tests/smoke.py`: Playwright smoke test (runs a full reading, checks for JS errors and horizontal overflow).
 - `tests/shuffle_match.py`: runs 7 real readings in the browser and checks `mission/solution.py` draws the same seed and cards.
 - `mission/`: the Python shuffle mission for class. `starter.py` (student TODOs), `check.py` (step-by-step grader with stored answers, no key needed), `oscar_deck.py` (deck data copied from index.html), `oscar_random.py` (cyrb53, mulberry32, per-card reversal roll, ported to 32-bit Python math), `solution.py` (answer key), `README.md` (student handout plus teacher notes).
-- `.github/workflows/pages.yml`: deploys to GitHub Pages on push to `main`. Publishes `index.html` and the mission files, but not `solution.py`.
+- `.github/workflows/pages.yml`: deploys to GitHub Pages on push to `main`. Publishes `index.html`, `art/` and the mission files, but not `solution.py`.
 
 ## Keep Python and the site in sync
 If you change `C` order, `TOPICS`, `FEELS`, `SPREADS`, `WORDS`, the weight bonuses, the fan size, the seed text or the hash/PRNG in index.html, update `mission/oscar_deck.py` / `oscar_random.py` / `solution.py` to match, regenerate the `EXPECTED` block in `mission/check.py` from `solution.py`, and run `python tests/shuffle_match.py`.
@@ -30,6 +31,7 @@ Script landmarks (all inside one `{ }` block at the end of body):
 - `SHEET`: `scene`, `swaps`, `rbot` arrays copied from the casting CSV.
 - `C`: the 22 cards. Each row is `[name, bot, keywords, upright, reversed, classic RWS picture, do tip, watch tip, reflection question, cast(1)/suggested(0)]`, then merged with SHEET.
 - `face(c, rev)`: renders a card as SVG. `rev=true` rotates 180 and applies the `#revf` SVG filter (black with white lines = Reverse Bot look). Do not switch this back to a CSS filter: CSS filters on nested SVG blank out inside the 3D flip in Chrome.
+- `DECKS` and `back()`: card back choices (Binary Gold default, Suit Corners, Diamond Suits, Big Gear, Classic SVG). The chosen deck is saved in localStorage. It is only the look and never touches the seed, so the Python mission doesn't care about it.
 - `TOPICS`, `FEELS`, `SPREADS`, `WORDS`: the "random but calculated" knobs.
 - `shuffle()`: builds the seed text `name|question|topic|feel|spread|YYYY-MM-DD`, hashes with `cyrb53`, seeds `mulberry32`, weights cards (base 1, topic +1.6, feeling +1.0, keyword +1.3 each), draws 9 with weighted sampling (key = u^(1/w)), then shuffles their order for the fan.
 - `deal()`: the user's picks map to positions. Each pick gets a seeded reversal roll against `revP` (from FEELS, or 0 if reversals are off).
