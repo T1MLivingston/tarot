@@ -10,7 +10,8 @@ A teaching website where Oscar, the LivingBots clairvoyant, gives you a tarot re
 - Oscar's catchphrase: "The ball shows the past. The future is yours to build." His crystal ball sees the past, not the future.
 
 ## Files
-- `index.html`: the whole site. One file (HTML, CSS, JS, inline SVG). No build step. Open it in a browser. The only outside files it loads are the card backs.
+- `index.html`: the whole site. One file (HTML, CSS, JS, inline SVG). No build step. Open it in a browser. The only outside files it loads are the card art in `art/`.
+- `art/cards/`: Tim's 22 Major Arcana illustrations, `00.webp` to `21.webp`. Each is 480x800 webp (3:5) with rounded corners baked in. The numeral, frame and title are part of the art. Originals were about 990x1590 PNG; they were trimmed to the card edge and fit to 3:5.
 - `art/backs/`: Tim's card back art, one per deck. Each is 600x1000 webp (3:5, same as the card faces) with rounded corners baked in. To add a deck, drop in a 3:5 image and add a line to `DECKS`.
 - `data/major-arcana-casting.csv`: Tim's original casting sheet (source of truth for scenes, symbol swaps, Reverse Bot lines). Note the fixes below.
 - `reference/rws-major-arcana-inspo.jpg`: the Rider-Waite-Smith Major Arcana grid Tim started from.
@@ -26,11 +27,9 @@ If you change `C` order, `TOPICS`, `FEELS`, `SPREADS`, `WORDS`, the weight bonus
 Sections: `#read` (Oscar + form + fan + spread + reading log), `#learn` (deck structure, history timeline, how readings work, reversals, Fool's Journey, honest note), `#cards` (22-card codex with search and detail panel), `#how` (live seed, weights and reversal chance from the last reading).
 
 Script landmarks (all inside one `{ }` block at the end of body):
-- `GL` array: one SVG glyph string per card (0 to 21), drawn in a 100x132 box. Placeholder symbol art.
-- `BGS`: picture background color per card.
 - `SHEET`: `scene`, `swaps`, `rbot` arrays copied from the casting CSV.
-- `C`: the 22 cards. Each row is `[name, bot, keywords, upright, reversed, classic RWS picture, do tip, watch tip, reflection question, cast(1)/suggested(0)]`, then merged with SHEET.
-- `face(c, rev)`: renders a card as SVG. `rev=true` rotates 180 and applies the `#revf` SVG filter (black with white lines = Reverse Bot look). Do not switch this back to a CSS filter: CSS filters on nested SVG blank out inside the 3D flip in Chrome.
+- `C`: the 22 cards. Each row is `[name, bot, keywords, upright, reversed, classic RWS picture, do tip, watch tip, reflection question, cast(1)/suggested(0)]`, then merged with SHEET. The card number `n` picks the art file.
+- `face(c, rev)`: renders a card as an SVG wrapping `<image href="art/cards/NN.webp">`. `rev=true` rotates 180 and applies the `#revf` SVG filter (black with white lines = Reverse Bot look). Do not switch this back to a CSS filter: CSS filters on nested SVG blank out inside the 3D flip in Chrome.
 - `DECKS` and `back()`: card back choices (Binary Gold default, Suit Corners, Diamond Suits, Big Gear, Classic SVG). The chosen deck is saved in localStorage. It is only the look and never touches the seed, so the Python mission doesn't care about it.
 - `TOPICS`, `FEELS`, `SPREADS`, `WORDS`: the "random but calculated" knobs.
 - `shuffle()`: builds the seed text `name|question|topic|feel|spread|YYYY-MM-DD`, hashes with `cyrb53`, seeds `mulberry32`, weights cards (base 1, topic +1.6, feeling +1.0, keyword +1.3 each), draws 9 with weighted sampling (key = u^(1/w)), then shuffles their order for the fan.
@@ -52,7 +51,7 @@ Fixes vs. the CSV, confirmed with Tim:
 Bots live on Planet Vector and are named down the NATO alphabet (Beta replaces Bravo). Reverse Bots are dark mirror versions from another dimension that voice each bot's doubts and fears; they look black with white accents. Zero is a new bot from Planet Binary (zero means "off" there, "first" on Vector). Oscar: gold-and-silver knight, egg-shaped head, one eye, layered skirt plates, pearlescent crystal ball set in his chest that he pulls out (empty chest socket shows). Zen, calm, clairvoyant about the past; he rescued X-ray, Yankee and Zulu before Planet XYZ fell. Alpha is Tim's alter ego (leader, says yes to everything, overloads). Yankee represents Tim's late father; treat with care.
 
 ## Roadmap ideas (ask Tim before starting any)
-1. Real art: replace the `GL` placeholder glyphs with Tim's bot illustrations (e.g. `art/00.png` to `art/21.png`), keeping the SVG frame, numeral and name box. Reverse Bot versions could be separate art or the filter.
+1. (Built: Major Arcana art is in `art/cards/`.) Real art. Reverse Bot versions use the filter; separate Reverse Bot art could replace it later.
 2. Split into `index.html`, `styles.css`, `cards.js` (data), `engine.js` once it grows.
 3. Minor Arcana: 56 cards, four suits (Wands, Cups, Swords, Pentacles), court cards cast with the unplaced bots.
 4. (Built: see `mission/`.) Classroom tie-in: a Python version of the seeded shuffle (hash, PRNG, weighted pick) as a mission, building on the Oscar magic 8-ball wild card from Mission 6.
